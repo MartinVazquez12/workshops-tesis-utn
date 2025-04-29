@@ -6,6 +6,7 @@ import java.time.LocalDate;
 
 @Data
 public class UpdateWorkshopDto {
+    private Long id;
     private String name;
     private String description;
     private Integer maxCapacity;

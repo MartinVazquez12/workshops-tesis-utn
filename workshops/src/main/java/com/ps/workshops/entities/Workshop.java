@@ -19,7 +19,7 @@ public class Workshop {
     @Column
     private String name;
 
-    @Column
+    @Column(length = 600)
     private String description;
 
     @Column
@@ -35,7 +35,7 @@ public class Workshop {
     private LocalDate endDate;
 
     @Column
-    private String status; // active / inactive
+    private Boolean status; // active / inactive
 
     @Column
     private Long createdByEmployeeId;

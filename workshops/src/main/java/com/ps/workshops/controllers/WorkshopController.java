@@ -1,12 +1,77 @@
 package com.ps.workshops.controllers;
 
-import org.springframework.web.bind.annotation.CrossOrigin;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.ps.workshops.dtos.WorkshopDtos.*;
+import com.ps.workshops.entities.Workshop;
+import com.ps.workshops.services.WorkshopService;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.util.List;
 
 @RestController
 @RequestMapping("/workshop")
 @CrossOrigin
 public class WorkshopController {
+    private final WorkshopService workshopService;
+
+
+    public WorkshopController(WorkshopService workshopService) {
+        this.workshopService = workshopService;
+    }
+
+    @PostMapping("/post")
+    public ResponseEntity<GetWorkshopDto> postWorkshop(@RequestBody PostWorkshopDto workshop) {
+        GetWorkshopDto workshopDto = workshopService.createWorkshop(workshop);
+        if(workshopDto == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
+        return ResponseEntity.ok(workshopDto);
+    }
+
+    @GetMapping("/get")
+    public ResponseEntity<List<GetWorkshopDto>> getWorkshops(@RequestParam(required = false) Long idWorkshop) {
+        List<GetWorkshopDto> workshops = workshopService.getWorkshops(idWorkshop);
+        if(workshops == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
+        return ResponseEntity.ok(workshops);
+    }
+
+    @PutMapping("/update")
+    public ResponseEntity<GetWorkshopDto> updateWorkshop(@RequestBody UpdateWorkshopDto workshop) {
+        GetWorkshopDto workshopDto = workshopService.updateWorkshop(workshop);
+        if(workshopDto == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
+        return ResponseEntity.ok(workshopDto);
+    }
+
+    @PutMapping("/update-state")
+    public ResponseEntity<GetWorkshopDto> updateWorkshopState(@RequestBody UpdateStateWorkshopDto workshop) {
+        GetWorkshopDto getWorkshopDto = workshopService.updateStatus(workshop);
+        if(getWorkshopDto == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
+        return ResponseEntity.ok(getWorkshopDto);
+    }
+
+
+    @PostMapping("/type/post")
+    public ResponseEntity<TypeDto> postWorkshopType(@RequestBody TypeDto type) {
+        TypeDto typeDto = workshopService.createWorkshopType(type);
+        if(typeDto == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
+        return ResponseEntity.ok(typeDto);
+    }
+
+    @GetMapping("/type/get")
+    public ResponseEntity<List<TypeDto>> getWorkshopType(@RequestParam(required = false) Long id) {
+        List<TypeDto> types = workshopService.getWorkshopTypes(id);
+        if(types == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
+        return ResponseEntity.ok(types);
+    }
 
 }

@@ -14,10 +14,11 @@ public class GetWorkshopDto {
     private Integer enrolledCount; // Inscriptos
     private LocalDate startDate;
     private LocalDate endDate;
-    private String status; // active / inactive
+    private Boolean status; // active / inactive
     private Long createdByEmployeeId;
     private String logo; // path or URL to image
     private LocalDateTime createdAt;
     private LocalDateTime deactivatedAt;
     private String cvuCbu; // Optional - for payment
+    private String workshopType;
 }

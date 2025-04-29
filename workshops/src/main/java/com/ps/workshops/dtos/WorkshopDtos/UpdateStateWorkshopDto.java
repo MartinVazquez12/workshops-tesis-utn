@@ -4,6 +4,6 @@ import lombok.Data;
 
 @Data
 public class UpdateStateWorkshopDto {
-    private Long workshopId;
-    private String status;
+    private Long id;
+    private Boolean status;
 }
