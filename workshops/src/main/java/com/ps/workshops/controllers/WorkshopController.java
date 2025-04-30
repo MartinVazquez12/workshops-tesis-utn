@@ -1,8 +1,10 @@
 package com.ps.workshops.controllers;
 
 import com.ps.workshops.dtos.WorkshopDtos.*;
+import com.ps.workshops.dtos.WxUDtos.PostWxUDto;
 import com.ps.workshops.entities.Workshop;
 import com.ps.workshops.services.WorkshopService;
+import com.ps.workshops.services.WorkshopXUserService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -13,10 +15,12 @@ import java.util.List;
 @CrossOrigin
 public class WorkshopController {
     private final WorkshopService workshopService;
+    private final WorkshopXUserService workshopXUserService;
 
 
-    public WorkshopController(WorkshopService workshopService) {
+    public WorkshopController(WorkshopService workshopService, WorkshopXUserService workshopXUserService) {
         this.workshopService = workshopService;
+        this.workshopXUserService = workshopXUserService;
     }
 
     @PostMapping("/post")
@@ -73,5 +77,15 @@ public class WorkshopController {
         }
         return ResponseEntity.ok(types);
     }
+
+    @PostMapping("/wxu/post")
+    public ResponseEntity<PostWxUDto> postUserInWorkshop(@RequestBody PostWxUDto wxu) {
+        PostWxUDto wxUDto = workshopXUserService.createWorkshopXUser(wxu);
+        if(wxUDto == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
+        return ResponseEntity.ok(wxUDto);
+    }
+
 
 }
