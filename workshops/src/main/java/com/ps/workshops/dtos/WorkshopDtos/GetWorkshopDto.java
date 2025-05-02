@@ -4,6 +4,7 @@ import lombok.Data;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 @Data
 public class GetWorkshopDto {
@@ -21,4 +22,5 @@ public class GetWorkshopDto {
     private LocalDateTime deactivatedAt;
     private String cvuCbu; // Optional - for payment
     private String workshopType;
+    private List<AvailabilityDto> availabilities;
 }

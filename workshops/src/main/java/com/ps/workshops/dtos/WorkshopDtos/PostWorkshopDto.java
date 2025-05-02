@@ -3,6 +3,7 @@ package com.ps.workshops.dtos.WorkshopDtos;
 import lombok.Data;
 
 import java.time.LocalDate;
+import java.util.List;
 
 @Data
 public class PostWorkshopDto {
@@ -15,4 +16,5 @@ public class PostWorkshopDto {
     private String logo; // path or URL to image
     private String cvuCbu; // Optional - for payment
     private Long workshopType;
+    private List<AvailabilityDto> availabilities;
 }

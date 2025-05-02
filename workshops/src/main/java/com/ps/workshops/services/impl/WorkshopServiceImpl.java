@@ -2,6 +2,7 @@ package com.ps.workshops.services.impl;
 
 import com.ps.workshops.dtos.WorkshopDtos.*;
 import com.ps.workshops.entities.Workshop;
+import com.ps.workshops.entities.WorkshopAvailability;
 import com.ps.workshops.entities.WorkshopType;
 import com.ps.workshops.repositories.WorkshopRepository;
 import com.ps.workshops.repositories.WorkshopTypeRepository;
@@ -12,6 +13,7 @@ import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -52,6 +54,16 @@ public class WorkshopServiceImpl implements WorkshopService {
         workshop.setCreatedAt(LocalDateTime.now());
         workshop.setDeactivatedAt(null);
 
+        //Guarda las disponibilidades con cascade
+        for(AvailabilityDto availabilityDto : postWorkshop.getAvailabilities()) {
+            WorkshopAvailability availability = new WorkshopAvailability();
+            availability.setWorkshop(workshop);
+            availability.setDayOfWeek(availabilityDto.getDayOfWeek());
+            availability.setStartTime(availabilityDto.getStartTime());
+            availability.setEndTime(availabilityDto.getEndTime());
+
+            workshop.getAvailabilities().add(availability);
+        }
 
         Workshop workshopSaved = workshopRepository.save(workshop);
 
@@ -70,6 +82,14 @@ public class WorkshopServiceImpl implements WorkshopService {
         getWorkshopDto.setDeactivatedAt(workshopSaved.getDeactivatedAt());
         getWorkshopDto.setCvuCbu(workshopSaved.getCvuCbu());
         getWorkshopDto.setWorkshopType(workshopSaved.getWorkshopType().getType());
+        getWorkshopDto.setAvailabilities(new ArrayList<>());
+        for(WorkshopAvailability availability : workshopSaved.getAvailabilities()) {
+            AvailabilityDto availabilityDto = new AvailabilityDto();
+            availabilityDto.setDayOfWeek(availability.getDayOfWeek());
+            availabilityDto.setStartTime(availability.getStartTime());
+            availabilityDto.setEndTime(availability.getEndTime());
+            getWorkshopDto.getAvailabilities().add(availabilityDto);
+        }
 
         return getWorkshopDto;
     }
@@ -95,6 +115,14 @@ public class WorkshopServiceImpl implements WorkshopService {
                 getWorkshopDto.setDeactivatedAt(workshop.getDeactivatedAt());
                 getWorkshopDto.setCvuCbu(workshop.getCvuCbu());
                 getWorkshopDto.setWorkshopType(workshop.getWorkshopType().getType());
+                getWorkshopDto.setAvailabilities(new ArrayList<>());
+                for(WorkshopAvailability availability : workshop.getAvailabilities()) {
+                    AvailabilityDto availabilityDto = new AvailabilityDto();
+                    availabilityDto.setDayOfWeek(availability.getDayOfWeek());
+                    availabilityDto.setStartTime(availability.getStartTime());
+                    availabilityDto.setEndTime(availability.getEndTime());
+                    getWorkshopDto.getAvailabilities().add(availabilityDto);
+                }
                 workshops.add(getWorkshopDto);
             }
         }
@@ -118,6 +146,14 @@ public class WorkshopServiceImpl implements WorkshopService {
             getWorkshopDto.setDeactivatedAt(workshop.get().getDeactivatedAt());
             getWorkshopDto.setCvuCbu(workshop.get().getCvuCbu());
             getWorkshopDto.setWorkshopType(workshop.get().getWorkshopType().getType());
+            getWorkshopDto.setAvailabilities(new ArrayList<>());
+            for(WorkshopAvailability availability : workshop.get().getAvailabilities()) {
+                AvailabilityDto availabilityDto = new AvailabilityDto();
+                availabilityDto.setDayOfWeek(availability.getDayOfWeek());
+                availabilityDto.setStartTime(availability.getStartTime());
+                availabilityDto.setEndTime(availability.getEndTime());
+                getWorkshopDto.getAvailabilities().add(availabilityDto);
+            }
             workshops.add(getWorkshopDto);
         }
 
