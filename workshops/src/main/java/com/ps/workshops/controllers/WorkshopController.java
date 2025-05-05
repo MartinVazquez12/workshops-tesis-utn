@@ -2,9 +2,11 @@ package com.ps.workshops.controllers;
 
 import com.ps.workshops.dtos.WorkshopDtos.*;
 import com.ps.workshops.dtos.WxUDtos.PostWxUDto;
+import com.ps.workshops.dtos.WxUDtos.UserDto;
 import com.ps.workshops.entities.Workshop;
 import com.ps.workshops.services.WorkshopService;
 import com.ps.workshops.services.WorkshopXUserService;
+import org.apache.catalina.User;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -85,6 +87,30 @@ public class WorkshopController {
             return ResponseEntity.badRequest().body(null);
         }
         return ResponseEntity.ok(wxUDto);
+    }
+
+    @GetMapping("/wxu/get-wxu")
+    public ResponseEntity<List<GetWorkshopDto>> getWorkshopsXUser(@RequestParam(required = true) Long idUser) {
+        List<GetWorkshopDto> workshops = workshopXUserService.getAllWorkshopsXUser(idUser);
+        if(workshops == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
+        return ResponseEntity.ok(workshops);
+    }
+
+    @GetMapping("/wxu/get-uxw")
+    public ResponseEntity<List<UserDto>> getUsersXWorkshop(@RequestParam(required = true) Long idWorkshop) {
+        List<UserDto> users = workshopXUserService.getAllUsersXWorkshop(idWorkshop);
+        if(users == null) {
+            return ResponseEntity.badRequest().body(null);
+        }
+        return ResponseEntity.ok(users);
+    }
+
+    @DeleteMapping("/wxu/delete")
+    public ResponseEntity<Workshop> deleteWxU(@RequestParam Long id) {
+        workshopXUserService.deleteWorkshopXUser(id);
+        return ResponseEntity.ok(null);
     }
 
 
