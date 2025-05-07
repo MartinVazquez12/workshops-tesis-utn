@@ -12,5 +12,5 @@ public class UpdateWorkshopDto {
     private Integer maxCapacity;
     private LocalDate endDate;
     private String logo; // path or URL to image
-    private String cvuCbu; // Optional - for payment
+    private Double price; // Optional - for payment
 }

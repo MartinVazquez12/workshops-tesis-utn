@@ -81,8 +81,8 @@ public class WorkshopController {
     }
 
     @PostMapping("/wxu/post")
-    public ResponseEntity<PostWxUDto> postUserInWorkshop(@RequestBody PostWxUDto wxu) {
-        PostWxUDto wxUDto = workshopXUserService.createWorkshopXUser(wxu);
+    public ResponseEntity<GetWxUDto> postUserInWorkshop(@RequestBody PostWxUDto wxu) {
+        GetWxUDto wxUDto = workshopXUserService.createWorkshopXUser(wxu);
         if(wxUDto == null) {
             return ResponseEntity.badRequest().body(null);
         }

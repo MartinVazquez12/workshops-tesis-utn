@@ -2,6 +2,8 @@ package com.ps.workshops.services.impl;
 
 import com.ps.workshops.dtos.WorkshopDtos.AvailabilityDto;
 import com.ps.workshops.dtos.WorkshopDtos.GetWorkshopDto;
+import com.ps.workshops.dtos.WorkshopDtos.GetWxUDto;
+import com.ps.workshops.dtos.WxUDtos.GiveRolDto;
 import com.ps.workshops.dtos.WxUDtos.PostWxUDto;
 import com.ps.workshops.dtos.WxUDtos.UserDto;
 import com.ps.workshops.entities.Workshop;
@@ -10,17 +12,20 @@ import com.ps.workshops.entities.WorkshopXUser;
 import com.ps.workshops.repositories.WorkshopRepository;
 import com.ps.workshops.repositories.WorkshopXUserRepository;
 import com.ps.workshops.services.WorkshopXUserService;
+import jakarta.persistence.EntityNotFoundException;
 import org.modelmapper.ModelMapper;
 import org.springframework.core.ParameterizedTypeReference;
-import org.springframework.http.HttpMethod;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.*;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.time.LocalDate;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
+
 
 @Service
 public class WorkshopXUserServiceImpl implements WorkshopXUserService {
@@ -38,31 +43,39 @@ public class WorkshopXUserServiceImpl implements WorkshopXUserService {
     }
 
     @Override
-    public PostWxUDto createWorkshopXUser(PostWxUDto workshopXUser) {
-        if(workshopXUserRepository.existsByWorkshopIdAndUserId(workshopXUser.getWorkshopId(), workshopXUser.getUserId())) {
-            throw new IllegalArgumentException("El usuario ya existe en ese taller");
+    public GetWxUDto createWorkshopXUser(PostWxUDto workshopXUser) {
+        WorkshopXUser workshopXUserJp = workshopXUserRepository.findByWorkshopIdAndUserId(workshopXUser.getWorkshopId(), workshopXUser.getUserId());
+        if(workshopXUserJp != null) {
+            if(workshopXUserJp.getStatus().equals("ACTIVO")){
+                throw new IllegalArgumentException("Usuario ya suscripto");
+            }
         }
+
 
         WorkshopXUser workshopXUser1 = new WorkshopXUser();
+        if(workshopXUserJp != null) {
+            if(workshopXUserJp.getStatus().equals("PENDIENTE")){
+                workshopXUser1.setId(workshopXUserJp.getId());
+            }
+        }
         workshopXUser1.setUserId(workshopXUser.getUserId());
         workshopXUser1.setWorkshopId(workshopXUser.getWorkshopId());
-        workshopXUser1.setEnrollmentDate(LocalDate.now());
-        workshopXUser1.setExpirationDate(LocalDate.now().plusDays(30));
+        workshopXUser1.setStatus("PENDIENTE");
 
-        workshopXUserRepository.save(workshopXUser1);
-        Optional<Workshop> workshop = workshopRepository.findById(workshopXUser.getWorkshopId());
-        if(workshop.isEmpty()) {
-            return null;
-        }
-        workshop.get().setEnrolledCount(workshop.get().getEnrolledCount() + 1);
-        workshopRepository.save(workshop.get());
+        WorkshopXUser workshopXUser2 = workshopXUserRepository.save(workshopXUser1);
 
-        return workshopXUser;
+
+        GetWxUDto getWxUDto = new GetWxUDto();
+        getWxUDto.setWorkshopId(workshopXUser2.getWorkshopId());
+        getWxUDto.setUserId(workshopXUser2.getUserId());
+        getWxUDto.setId(workshopXUser2.getId());
+
+        return getWxUDto;
     }
 
     @Override
     public List<GetWorkshopDto> getAllWorkshopsXUser(Long userId) {
-        List<WorkshopXUser> workshopXUsers = workshopXUserRepository.findByUserId(userId);
+        List<WorkshopXUser> workshopXUsers = workshopXUserRepository.findByUserIdAndStatus(userId, "ACTIVO");
         if(workshopXUsers.isEmpty()) {
             throw new IllegalArgumentException("El usuario no tiene talleres");
         }
@@ -85,7 +98,7 @@ public class WorkshopXUserServiceImpl implements WorkshopXUserService {
             getWorkshopDto.setLogo(workshop.getLogo());
             getWorkshopDto.setCreatedAt(workshop.getCreatedAt());
             getWorkshopDto.setDeactivatedAt(workshop.getDeactivatedAt());
-            getWorkshopDto.setCvuCbu(workshop.getCvuCbu());
+            getWorkshopDto.setPrice(workshop.getPrice());
             getWorkshopDto.setWorkshopType(workshop.getWorkshopType().getType());
             getWorkshopDto.setAvailabilities(new ArrayList<>());
             for(WorkshopAvailability availability : workshop.getAvailabilities()) {
@@ -103,7 +116,7 @@ public class WorkshopXUserServiceImpl implements WorkshopXUserService {
 
     @Override
     public List<UserDto> getAllUsersXWorkshop(Long workshopId) {
-        List<WorkshopXUser> workshopXUsers = workshopXUserRepository.findByWorkshopId(workshopId);
+        List<WorkshopXUser> workshopXUsers = workshopXUserRepository.findByWorkshopIdAndStatus(workshopId, "ACTIVO");
         if(workshopXUsers.isEmpty()) {
             throw new IllegalArgumentException("El usuario no tiene talleres");
         }
@@ -145,5 +158,46 @@ public class WorkshopXUserServiceImpl implements WorkshopXUserService {
             workshop.setEnrolledCount(workshop.getEnrolledCount() - 1);
             workshopRepository.save(workshop);
         }
+    }
+
+    @Override
+    public void premiumWorkshopXUser(Long wxuId) {
+        WorkshopXUser workshopXUser = this.workshopXUserRepository.findById(wxuId).orElseThrow(() -> new ResponseStatusException(
+                HttpStatus.NOT_FOUND, "aaaaaaaaaaaaaaaa"));
+
+        workshopXUser.setStatus("ACTIVO");
+        workshopXUser.setEnrollmentDate(LocalDate.now());
+        workshopXUser.setExpirationDate(LocalDate.now().plusDays(30));
+        workshopXUserRepository.save(workshopXUser);
+
+        Optional<Workshop> workshop = workshopRepository.findById(workshopXUser.getWorkshopId());
+        if(workshop.isEmpty()) {
+            throw new IllegalArgumentException("El usuario no tiene talleres");
+        }
+        workshop.get().setEnrolledCount(workshop.get().getEnrolledCount() + 1);
+        workshopRepository.save(workshop.get());
+
+        List<Long> rolesToGive = Collections.singletonList(5L); //Suscriptor
+        String USERS_SERVICE_URL = "http://localhost:8081/role/give";
+        //headers para el post
+        HttpHeaders headers = new HttpHeaders();
+        headers.setContentType(MediaType.APPLICATION_JSON);
+
+        HttpEntity<List<Long>> requestEntity = new HttpEntity<>(rolesToGive, headers);
+
+        // Realizamos la llamada al endpoint
+        ResponseEntity<GiveRolDto> response = restTemplate.exchange(
+                USERS_SERVICE_URL + "?userId=" + workshopXUser.getUserId(),
+                HttpMethod.POST,
+                requestEntity,
+                GiveRolDto.class
+        );
+
+        if (response.getStatusCode() == HttpStatus.OK) {
+            System.out.println("Rol asignado: " + response.getBody());
+        } else {
+            System.out.println("Error al asignar el rol.");
+        }
+
     }
 }

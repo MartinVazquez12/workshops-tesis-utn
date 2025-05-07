@@ -51,7 +51,8 @@ public class Workshop {
     private LocalDateTime deactivatedAt;
 
     @Column
-    private String cvuCbu; // Optional - for payment
+    private Double price;
+
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "workshop_type_id", nullable = false)

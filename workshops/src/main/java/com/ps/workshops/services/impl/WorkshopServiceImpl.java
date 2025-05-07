@@ -46,7 +46,7 @@ public class WorkshopServiceImpl implements WorkshopService {
         workshop.setEndDate(postWorkshop.getEndDate());
         workshop.setCreatedByEmployeeId(postWorkshop.getCreatedByEmployeeId());
         workshop.setLogo(postWorkshop.getLogo());
-        workshop.setCvuCbu(postWorkshop.getCvuCbu());
+        workshop.setPrice(postWorkshop.getPrice());
 
         workshop.setWorkshopType(type.get());
         workshop.setEnrolledCount(0);
@@ -80,7 +80,7 @@ public class WorkshopServiceImpl implements WorkshopService {
         getWorkshopDto.setLogo(workshopSaved.getLogo());
         getWorkshopDto.setCreatedAt(workshopSaved.getCreatedAt());
         getWorkshopDto.setDeactivatedAt(workshopSaved.getDeactivatedAt());
-        getWorkshopDto.setCvuCbu(workshopSaved.getCvuCbu());
+        getWorkshopDto.setPrice(workshopSaved.getPrice());
         getWorkshopDto.setWorkshopType(workshopSaved.getWorkshopType().getType());
         getWorkshopDto.setAvailabilities(new ArrayList<>());
         for(WorkshopAvailability availability : workshopSaved.getAvailabilities()) {
@@ -113,7 +113,7 @@ public class WorkshopServiceImpl implements WorkshopService {
                 getWorkshopDto.setLogo(workshop.getLogo());
                 getWorkshopDto.setCreatedAt(workshop.getCreatedAt());
                 getWorkshopDto.setDeactivatedAt(workshop.getDeactivatedAt());
-                getWorkshopDto.setCvuCbu(workshop.getCvuCbu());
+                getWorkshopDto.setPrice(workshop.getPrice());
                 getWorkshopDto.setWorkshopType(workshop.getWorkshopType().getType());
                 getWorkshopDto.setAvailabilities(new ArrayList<>());
                 for(WorkshopAvailability availability : workshop.getAvailabilities()) {
@@ -144,7 +144,7 @@ public class WorkshopServiceImpl implements WorkshopService {
             getWorkshopDto.setLogo(workshop.get().getLogo());
             getWorkshopDto.setCreatedAt(workshop.get().getCreatedAt());
             getWorkshopDto.setDeactivatedAt(workshop.get().getDeactivatedAt());
-            getWorkshopDto.setCvuCbu(workshop.get().getCvuCbu());
+            getWorkshopDto.setPrice(workshop.get().getPrice());
             getWorkshopDto.setWorkshopType(workshop.get().getWorkshopType().getType());
             getWorkshopDto.setAvailabilities(new ArrayList<>());
             for(WorkshopAvailability availability : workshop.get().getAvailabilities()) {
@@ -175,7 +175,7 @@ public class WorkshopServiceImpl implements WorkshopService {
         workshopE.get().setMaxCapacity(workshop.getMaxCapacity());
         workshopE.get().setEndDate(workshop.getEndDate());
         workshopE.get().setLogo(workshop.getLogo());
-        workshopE.get().setCvuCbu(workshop.getCvuCbu());
+        workshopE.get().setPrice(workshop.getPrice());
 
         Workshop updated = workshopRepository.save(workshopE.get());
         GetWorkshopDto getWorkshopDto = new GetWorkshopDto();
@@ -191,7 +191,7 @@ public class WorkshopServiceImpl implements WorkshopService {
         getWorkshopDto.setLogo(updated.getLogo());
         getWorkshopDto.setCreatedAt(updated.getCreatedAt());
         getWorkshopDto.setDeactivatedAt(updated.getDeactivatedAt());
-        getWorkshopDto.setCvuCbu(updated.getCvuCbu());
+        getWorkshopDto.setPrice(updated.getPrice());
         getWorkshopDto.setWorkshopType(updated.getWorkshopType().getType());
 
         return getWorkshopDto;
@@ -226,7 +226,7 @@ public class WorkshopServiceImpl implements WorkshopService {
         getWorkshopDto.setLogo(updated.getLogo());
         getWorkshopDto.setCreatedAt(updated.getCreatedAt());
         getWorkshopDto.setDeactivatedAt(updated.getDeactivatedAt());
-        getWorkshopDto.setCvuCbu(updated.getCvuCbu());
+        getWorkshopDto.setPrice(updated.getPrice());
         getWorkshopDto.setWorkshopType(updated.getWorkshopType().getType());
 
         return getWorkshopDto;

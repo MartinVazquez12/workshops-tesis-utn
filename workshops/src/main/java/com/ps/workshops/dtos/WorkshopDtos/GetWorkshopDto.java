@@ -20,7 +20,7 @@ public class GetWorkshopDto {
     private String logo; // path or URL to image
     private LocalDateTime createdAt;
     private LocalDateTime deactivatedAt;
-    private String cvuCbu; // Optional - for payment
+    private Double price;
     private String workshopType;
     private List<AvailabilityDto> availabilities;
 }
