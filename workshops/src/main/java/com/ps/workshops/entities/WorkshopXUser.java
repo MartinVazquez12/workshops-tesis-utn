@@ -15,12 +15,16 @@ public class WorkshopXUser {
 
     @Column
     private Long userId;
+
     @Column
     private Long workshopId;
+
     @Column
     private LocalDate enrollmentDate;
+
     @Column
     private LocalDate expirationDate;
+
     @Column
     private String status; // enrolled / canceled / finished
 }

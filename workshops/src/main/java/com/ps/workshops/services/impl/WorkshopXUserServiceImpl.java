@@ -13,9 +13,11 @@ import com.ps.workshops.repositories.WorkshopRepository;
 import com.ps.workshops.repositories.WorkshopXUserRepository;
 import com.ps.workshops.services.WorkshopXUserService;
 import jakarta.persistence.EntityNotFoundException;
+import jakarta.transaction.Transactional;
 import org.modelmapper.ModelMapper;
 import org.springframework.core.ParameterizedTypeReference;
 import org.springframework.http.*;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 import org.springframework.web.server.ResponseStatusException;
@@ -73,6 +75,7 @@ public class WorkshopXUserServiceImpl implements WorkshopXUserService {
         return getWxUDto;
     }
 
+    //TODO SE PODRIAN TRAER LOS FINALIZADOS PARA MOSTRARLOS EN SU LISTA
     @Override
     public List<GetWorkshopDto> getAllWorkshopsXUser(Long userId) {
         List<WorkshopXUser> workshopXUsers = workshopXUserRepository.findByUserIdAndStatus(userId, "ACTIVO");
@@ -110,7 +113,6 @@ public class WorkshopXUserServiceImpl implements WorkshopXUserService {
             }
             workshopXUserDtos.add(getWorkshopDto);
         }
-
         return workshopXUserDtos;
     }
 
@@ -200,4 +202,18 @@ public class WorkshopXUserServiceImpl implements WorkshopXUserService {
         }
 
     }
+
+    @Scheduled(cron = "0 0 0 * * *") // todos los días a las 00:00
+    @Transactional
+    public void updateExpiredWorkshops() {
+        List<WorkshopXUser> expiredWorkshops = workshopXUserRepository
+                .findByExpirationDateBeforeAndStatusNot(LocalDate.now(), "FINALIZADO");
+
+        for (WorkshopXUser wu : expiredWorkshops) {
+            wu.setStatus("FINALIZADO");
+        }
+
+        workshopXUserRepository.saveAll(expiredWorkshops);
+    }
+
 }

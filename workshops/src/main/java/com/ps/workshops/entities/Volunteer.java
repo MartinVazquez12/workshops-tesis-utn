@@ -15,21 +15,19 @@ public class Volunteer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column
-    private Long userId;
-
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "workshop_id", nullable = false)
     private Workshop workshop;
 
-    @Column
+    @Column(length = 600)
     private String description;
+
     @Column
-    private LocalDate joinedDate;
-    @Column
-    private String status; // pending / accepted / rejected
+    private String status; // created / finished
+
     @Column
     private LocalDateTime createdAt;
+
     @Column
     private LocalDateTime deactivatedAt;
 }
