@@ -17,4 +17,6 @@ public class GetVxUDto {
     private String phone;
     private String address;
     private String postulation;
+    private String status;
+    private Long vxuId;
 }

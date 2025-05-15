@@ -58,7 +58,7 @@ public class VolunteerServiceImpl implements VolunteerService {
         Volunteer vol = new Volunteer();
         vol.setDescription(volunteer.getDescription());
         vol.setCreatedAt(LocalDateTime.now());
-        vol.setStatus("CREATED");
+        vol.setStatus("Creado");
         vol.setDeactivatedAt(null);
         vol.setWorkshop(workshop.get());
         Volunteer volunteerSaved = volunteerRepository.save(vol);
@@ -135,6 +135,8 @@ public class VolunteerServiceImpl implements VolunteerService {
                 if(userDto.getId().equals(vxu.getUserId())) {
                     GetVxUDto getVxUDto = modelMapper.map(userDto, GetVxUDto.class);
                     getVxUDto.setPostulation(vxu.getPostulation());
+                    getVxUDto.setStatus(vxu.getStatus());
+                    getVxUDto.setVxuId(vxu.getId());
                     getVxUDtos.add(getVxUDto);
                 }
             }
@@ -147,7 +149,7 @@ public class VolunteerServiceImpl implements VolunteerService {
     public PostVxUDto postVolunteerXUser(PostVxUDto vxu) {
         VolunteerXUser volunteerXUser = volunteerXUserRepository.findByUserIdAndVolunteerId(vxu.getUserId(), vxu.getVolunteerId());
         if(volunteerXUser != null){
-            if(!volunteerXUser.getStatus().equals("FINALIZADO")) {
+            if(!volunteerXUser.getStatus().equals("Finalizado")) {
                 throw new IllegalArgumentException("Voluntariado existe y todavia no finalizo");
             }
         }
@@ -156,7 +158,7 @@ public class VolunteerServiceImpl implements VolunteerService {
         newVolunteerXUser.setUserId(vxu.getUserId());
         newVolunteerXUser.setVolunteerId(vxu.getVolunteerId());
         newVolunteerXUser.setJoinedDate(LocalDate.now());
-        newVolunteerXUser.setStatus("PENDIENTE");
+        newVolunteerXUser.setStatus("Pendiente");
         newVolunteerXUser.setPostulation(vxu.getPostulation());
         VolunteerXUser vxuSaved = volunteerXUserRepository.save(newVolunteerXUser);
         vxu.setId(vxuSaved.getId());
