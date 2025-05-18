@@ -8,10 +8,9 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 
-@Service
-public interface WorkshopNoticeService {
 
+public interface WorkshopNoticeService {
     GetNoticeDto createWorkshopNotice(PostNoticeDto workshopNotice);
-    List<GetNoticeDto> getWorkshopNoticesByWorkshop(Long workshopId);
-    GetNoticeDto getWorkshopNoticeById(Long id);
+    List<GetNoticeDto> getWorkshopNoticesByWorkshopIdOrNoticeId(Long id, Long workshopId);
+    void UpdateStatus(Long id, Boolean status);
 }

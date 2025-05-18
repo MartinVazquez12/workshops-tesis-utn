@@ -18,12 +18,24 @@ public class WorkshopNotice {
     @JoinColumn(name = "workshop_id", nullable = false)
     private Workshop workshop;
 
+    @Column
+    private String title;
+
+    @Column(length = 600)
     private String message;
 
+    @Column
+    private String rol;
+
+    @Column
     private boolean active;
 
+    @Column
     private String image;
 
+    @Column
     private LocalDateTime createdAt;
+
+    @Column
     private LocalDateTime deactivatedAt;
 }
