@@ -98,7 +98,7 @@ public class WorkshopXUserServiceImpl implements WorkshopXUserService {
             getWorkshopDto.setEndDate(workshop.getEndDate());
             getWorkshopDto.setStatus(workshop.getStatus());
             getWorkshopDto.setCreatedByEmployeeId(workshop.getCreatedByEmployeeId());
-            getWorkshopDto.setLogo(workshop.getLogo());
+            //getWorkshopDto.setLogo(workshop.getLogo());
             getWorkshopDto.setCreatedAt(workshop.getCreatedAt());
             getWorkshopDto.setDeactivatedAt(workshop.getDeactivatedAt());
             getWorkshopDto.setPrice(workshop.getPrice());

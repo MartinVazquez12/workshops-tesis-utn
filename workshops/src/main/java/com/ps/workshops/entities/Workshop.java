@@ -2,6 +2,7 @@ package com.ps.workshops.entities;
 
 import jakarta.persistence.*;
 import lombok.Data;
+import lombok.EqualsAndHashCode;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
@@ -11,6 +12,7 @@ import java.util.List;
 @Entity
 @Table(name = "workshops")
 @Data
+@EqualsAndHashCode(exclude = {"picture"})
 public class Workshop {
 
     @Id
@@ -42,9 +44,6 @@ public class Workshop {
     private Long createdByEmployeeId;
 
     @Column
-    private String logo; // path or URL to image
-
-    @Column
     private LocalDateTime createdAt;
 
     @Column
@@ -63,6 +62,10 @@ public class Workshop {
 
     @OneToMany(mappedBy = "workshop", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<WorkshopAvailability> availabilities = new ArrayList<>();
+
+    @OneToOne
+    @JoinColumn(name = "picture_id")
+    private Picture picture;
 
 }
 

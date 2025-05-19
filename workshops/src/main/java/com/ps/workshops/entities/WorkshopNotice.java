@@ -38,4 +38,8 @@ public class WorkshopNotice {
 
     @Column
     private LocalDateTime deactivatedAt;
+
+    @OneToOne
+    @JoinColumn(name = "picture_id")
+    private Picture picture;
 }

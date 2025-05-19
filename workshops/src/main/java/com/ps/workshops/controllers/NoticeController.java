@@ -3,9 +3,12 @@ package com.ps.workshops.controllers;
 import com.ps.workshops.dtos.NoticesDtos.GetNoticeDto;
 import com.ps.workshops.dtos.NoticesDtos.PostNoticeDto;
 import com.ps.workshops.services.WorkshopNoticeService;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -20,10 +23,14 @@ public class NoticeController {
     }
 
 
-    @PostMapping("/post")
-    public ResponseEntity<GetNoticeDto> postNotice(@RequestBody PostNoticeDto notice) {
-        GetNoticeDto response = noticeService.createWorkshopNotice(notice);
-        if(response == null){
+    @PostMapping(value = "/post", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<GetNoticeDto> postNotice(
+            @RequestPart("notice") PostNoticeDto notice,
+            @RequestPart(value = "logo", required = false) MultipartFile logo
+    ) throws IOException {
+
+        GetNoticeDto response = noticeService.createWorkshopNotice(notice, logo);
+        if (response == null) {
             return ResponseEntity.notFound().build();
         }
         return ResponseEntity.ok(response);

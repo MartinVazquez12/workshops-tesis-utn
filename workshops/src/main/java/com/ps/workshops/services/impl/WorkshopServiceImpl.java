@@ -1,16 +1,21 @@
 package com.ps.workshops.services.impl;
 
+import com.ps.workshops.clients.FileManagerClient;
 import com.ps.workshops.dtos.WorkshopDtos.*;
+import com.ps.workshops.entities.Picture;
 import com.ps.workshops.entities.Workshop;
 import com.ps.workshops.entities.WorkshopAvailability;
 import com.ps.workshops.entities.WorkshopType;
+import com.ps.workshops.repositories.PictureRepository;
 import com.ps.workshops.repositories.WorkshopRepository;
 import com.ps.workshops.repositories.WorkshopTypeRepository;
+import com.ps.workshops.services.PictureService;
 import com.ps.workshops.services.WorkshopService;
 import jakarta.persistence.EntityNotFoundException;
 import org.modelmapper.ModelMapper;
 import org.springframework.cglib.core.Local;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDateTime;
 import java.time.LocalTime;
@@ -23,17 +28,23 @@ import java.util.Optional;
 public class WorkshopServiceImpl implements WorkshopService {
     private final WorkshopRepository workshopRepository;
     private final WorkshopTypeRepository workshopTypeRepository;
+    private final PictureRepository pictureRepository;
+    private final PictureService pictureService;
     private final ModelMapper modelMapper;
+    private final FileManagerClient fileManagerClient;
 
-    public WorkshopServiceImpl(WorkshopRepository workshopRepository, WorkshopTypeRepository workshopTypeRepository, ModelMapper modelMapper) {
+    public WorkshopServiceImpl(WorkshopRepository workshopRepository, WorkshopTypeRepository workshopTypeRepository, PictureRepository pictureRepository, PictureService pictureService, ModelMapper modelMapper, FileManagerClient fileManagerClient) {
         this.workshopRepository = workshopRepository;
         this.workshopTypeRepository = workshopTypeRepository;
+        this.pictureRepository = pictureRepository;
+        this.pictureService = pictureService;
         this.modelMapper = modelMapper;
+        this.fileManagerClient = fileManagerClient;
     }
 
 
     @Override
-    public GetWorkshopDto createWorkshop(PostWorkshopDto postWorkshop) {
+    public GetWorkshopDto createWorkshop(PostWorkshopDto postWorkshop, MultipartFile file) {
         Optional<WorkshopType> type = workshopTypeRepository.findById(postWorkshop.getWorkshopType());
         if (type.isEmpty()) {
             throw new EntityNotFoundException("Type not found");
@@ -45,7 +56,7 @@ public class WorkshopServiceImpl implements WorkshopService {
         workshop.setStartDate(postWorkshop.getStartDate());
         workshop.setEndDate(postWorkshop.getEndDate());
         workshop.setCreatedByEmployeeId(postWorkshop.getCreatedByEmployeeId());
-        workshop.setLogo(postWorkshop.getLogo());
+//        workshop.setLogo(postWorkshop.getLogo());
         workshop.setPrice(postWorkshop.getPrice());
 
         workshop.setWorkshopType(type.get());
@@ -65,7 +76,24 @@ public class WorkshopServiceImpl implements WorkshopService {
             workshop.getAvailabilities().add(availability);
         }
 
+        String fileId = fileManagerClient.uploadFile(file);
+        if (fileId == null) {
+            throw new RuntimeException("Error uploading logo file");
+        }
+
         Workshop workshopSaved = workshopRepository.save(workshop);
+
+        Picture picture = new Picture();
+        picture.setPictureUrl(fileId);
+        picture.setWorkshop(workshopSaved);
+
+        pictureRepository.save(picture);
+
+        workshopSaved.setPicture(picture);
+        workshopRepository.save(workshopSaved);
+
+
+
 
         GetWorkshopDto getWorkshopDto = new GetWorkshopDto();
         getWorkshopDto.setId(workshopSaved.getId());
@@ -77,7 +105,16 @@ public class WorkshopServiceImpl implements WorkshopService {
         getWorkshopDto.setEndDate(workshopSaved.getEndDate());
         getWorkshopDto.setStatus(workshopSaved.getStatus());
         getWorkshopDto.setCreatedByEmployeeId(workshopSaved.getCreatedByEmployeeId());
-        getWorkshopDto.setLogo(workshopSaved.getLogo());
+        //getWorkshopDto.setLogo(workshopSaved.getLogo());
+
+        List<String> pictureUUIDs = pictureService.getUUIDsByWorkshopId(workshop.getId().intValue());
+        if (!pictureUUIDs.isEmpty()) {
+            getWorkshopDto.setLogo(pictureUUIDs.get(0));
+        } else {
+            // Opcional: setear un valor por defecto o dejarlo null
+            getWorkshopDto.setLogo(null);
+        }
+
         getWorkshopDto.setCreatedAt(workshopSaved.getCreatedAt());
         getWorkshopDto.setDeactivatedAt(workshopSaved.getDeactivatedAt());
         getWorkshopDto.setPrice(workshopSaved.getPrice());
@@ -110,7 +147,16 @@ public class WorkshopServiceImpl implements WorkshopService {
                 getWorkshopDto.setEndDate(workshop.getEndDate());
                 getWorkshopDto.setStatus(workshop.getStatus());
                 getWorkshopDto.setCreatedByEmployeeId(workshop.getCreatedByEmployeeId());
-                getWorkshopDto.setLogo(workshop.getLogo());
+                //getWorkshopDto.setLogo(workshop.getLogo());
+
+                List<String> pictureUUIDs = pictureService.getUUIDsByWorkshopId(workshop.getId().intValue());
+                if (!pictureUUIDs.isEmpty()) {
+                    getWorkshopDto.setLogo(pictureUUIDs.get(0));
+                } else {
+                    // Opcional: setear un valor por defecto o dejarlo null
+                    getWorkshopDto.setLogo(null);
+                }
+
                 getWorkshopDto.setCreatedAt(workshop.getCreatedAt());
                 getWorkshopDto.setDeactivatedAt(workshop.getDeactivatedAt());
                 getWorkshopDto.setPrice(workshop.getPrice());
@@ -141,7 +187,16 @@ public class WorkshopServiceImpl implements WorkshopService {
             getWorkshopDto.setEndDate(workshop.get().getEndDate());
             getWorkshopDto.setStatus(workshop.get().getStatus());
             getWorkshopDto.setCreatedByEmployeeId(workshop.get().getCreatedByEmployeeId());
-            getWorkshopDto.setLogo(workshop.get().getLogo());
+            //getWorkshopDto.setLogo(workshop.get().getLogo());
+
+            List<String> pictureUUIDs = pictureService.getUUIDsByWorkshopId(workshop.get().getId().intValue());
+            if (!pictureUUIDs.isEmpty()) {
+                getWorkshopDto.setLogo(pictureUUIDs.get(0));
+            } else {
+                // Opcional: setear un valor por defecto o dejarlo null
+                getWorkshopDto.setLogo(null);
+            }
+
             getWorkshopDto.setCreatedAt(workshop.get().getCreatedAt());
             getWorkshopDto.setDeactivatedAt(workshop.get().getDeactivatedAt());
             getWorkshopDto.setPrice(workshop.get().getPrice());
@@ -174,7 +229,7 @@ public class WorkshopServiceImpl implements WorkshopService {
         workshopE.get().setDescription(workshop.getDescription());
         workshopE.get().setMaxCapacity(workshop.getMaxCapacity());
         workshopE.get().setEndDate(workshop.getEndDate());
-        workshopE.get().setLogo(workshop.getLogo());
+        //workshopE.get().setLogo(workshop.getLogo());
         workshopE.get().setPrice(workshop.getPrice());
 
         Workshop updated = workshopRepository.save(workshopE.get());
@@ -188,7 +243,7 @@ public class WorkshopServiceImpl implements WorkshopService {
         getWorkshopDto.setEndDate(updated.getEndDate());
         getWorkshopDto.setStatus(updated.getStatus());
         getWorkshopDto.setCreatedByEmployeeId(updated.getCreatedByEmployeeId());
-        getWorkshopDto.setLogo(updated.getLogo());
+       // getWorkshopDto.setLogo(updated.getLogo());
         getWorkshopDto.setCreatedAt(updated.getCreatedAt());
         getWorkshopDto.setDeactivatedAt(updated.getDeactivatedAt());
         getWorkshopDto.setPrice(updated.getPrice());
@@ -223,7 +278,7 @@ public class WorkshopServiceImpl implements WorkshopService {
         getWorkshopDto.setEndDate(updated.getEndDate());
         getWorkshopDto.setStatus(updated.getStatus());
         getWorkshopDto.setCreatedByEmployeeId(updated.getCreatedByEmployeeId());
-        getWorkshopDto.setLogo(updated.getLogo());
+        //getWorkshopDto.setLogo(updated.getLogo());
         getWorkshopDto.setCreatedAt(updated.getCreatedAt());
         getWorkshopDto.setDeactivatedAt(updated.getDeactivatedAt());
         getWorkshopDto.setPrice(updated.getPrice());

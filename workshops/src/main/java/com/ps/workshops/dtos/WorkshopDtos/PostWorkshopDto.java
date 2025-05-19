@@ -1,6 +1,9 @@
 package com.ps.workshops.dtos.WorkshopDtos;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import lombok.Data;
+import org.springframework.web.multipart.MultipartFile;
+
 
 import java.time.LocalDate;
 import java.util.List;
@@ -13,8 +16,9 @@ public class PostWorkshopDto {
     private LocalDate startDate;
     private LocalDate endDate;
     private Long createdByEmployeeId; //Se trae del authservice
-    private String logo; // path or URL to image
     private Double price;
     private Long workshopType;
     private List<AvailabilityDto> availabilities;
+    //private MultipartFile logo;
 }
+

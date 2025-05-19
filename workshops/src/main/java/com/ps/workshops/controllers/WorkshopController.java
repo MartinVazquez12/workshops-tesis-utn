@@ -7,9 +7,12 @@ import com.ps.workshops.entities.Workshop;
 import com.ps.workshops.services.WorkshopService;
 import com.ps.workshops.services.WorkshopXUserService;
 import org.apache.catalina.User;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.util.List;
 
 @RestController
@@ -25,13 +28,13 @@ public class WorkshopController {
         this.workshopXUserService = workshopXUserService;
     }
 
-    @PostMapping("/post")
-    public ResponseEntity<GetWorkshopDto> postWorkshop(@RequestBody PostWorkshopDto workshop) {
-        GetWorkshopDto workshopDto = workshopService.createWorkshop(workshop);
-        if(workshopDto == null) {
-            return ResponseEntity.badRequest().body(null);
-        }
-        return ResponseEntity.ok(workshopDto);
+    @PostMapping(value = "/post", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<GetWorkshopDto> postWorkshop(
+            @RequestPart("workshop") PostWorkshopDto workshop,
+            @RequestPart("logo") MultipartFile logo
+    ) throws IOException {
+
+        return ResponseEntity.ok(workshopService.createWorkshop(workshop, logo));
     }
 
     @GetMapping("/get")

@@ -1,14 +1,20 @@
 package com.ps.workshops.services.impl;
 
+import com.ps.workshops.clients.FileManagerClient;
 import com.ps.workshops.dtos.NoticesDtos.GetNoticeDto;
 import com.ps.workshops.dtos.NoticesDtos.PostNoticeDto;
+import com.ps.workshops.entities.Picture;
 import com.ps.workshops.entities.Workshop;
 import com.ps.workshops.entities.WorkshopNotice;
+import com.ps.workshops.repositories.PictureRepository;
 import com.ps.workshops.repositories.WorkshopNoticeRepository;
 import com.ps.workshops.repositories.WorkshopRepository;
+import com.ps.workshops.services.PictureService;
 import com.ps.workshops.services.WorkshopNoticeService;
 import jakarta.persistence.EntityNotFoundException;
+import org.modelmapper.ModelMapper;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import java.time.LocalDateTime;
 import java.util.ArrayList;
@@ -20,14 +26,20 @@ public class WorkshopNoticeServiceImpl implements WorkshopNoticeService {
 
     private final WorkshopNoticeRepository workshopNoticeRepository;
     private final WorkshopRepository workshopRepository;
+    private final PictureRepository pictureRepository;
+    private final PictureService pictureService;
+    private final FileManagerClient fileManagerClient;
 
-    public WorkshopNoticeServiceImpl(WorkshopNoticeRepository workshopNoticeRepository, WorkshopRepository workshopRepository) {
+    public WorkshopNoticeServiceImpl(WorkshopNoticeRepository workshopNoticeRepository, WorkshopRepository workshopRepository, PictureRepository pictureRepository, PictureService pictureService, FileManagerClient fileManagerClient) {
         this.workshopNoticeRepository = workshopNoticeRepository;
         this.workshopRepository = workshopRepository;
+        this.pictureRepository = pictureRepository;
+        this.pictureService = pictureService;
+        this.fileManagerClient = fileManagerClient;
     }
 
     @Override
-    public GetNoticeDto createWorkshopNotice(PostNoticeDto workshopNotice) {
+    public GetNoticeDto createWorkshopNotice(PostNoticeDto workshopNotice, MultipartFile file) {
         Optional<Workshop> workshop = workshopRepository.findById(workshopNotice.getWorkshopId());
         if(workshop.isEmpty()) {
             throw new EntityNotFoundException("Workshop not found");
@@ -35,15 +47,29 @@ public class WorkshopNoticeServiceImpl implements WorkshopNoticeService {
 
         WorkshopNotice notice = new WorkshopNotice();
         notice.setWorkshop(workshop.get());
-        notice.setImage(workshopNotice.getImage());
+        //notice.setImage(workshopNotice.getImage());
         notice.setTitle(workshopNotice.getTitle());
         notice.setMessage(workshopNotice.getMessage());
         notice.setRol(workshopNotice.getRol());
         notice.setCreatedAt(LocalDateTime.now());
         notice.setDeactivatedAt(null);
         notice.setActive(true);
+
+        String fileId = fileManagerClient.uploadFile(file);
+        if (fileId == null) {
+            throw new RuntimeException("Error uploading logo file");
+        }
         
         WorkshopNotice noticeSaved = workshopNoticeRepository.save(notice);
+
+        Picture picture = new Picture();
+        picture.setPictureUrl(fileId);
+        picture.setNotice(noticeSaved);
+
+        pictureRepository.save(picture);
+
+        noticeSaved.setPicture(picture);
+        workshopNoticeRepository.save(noticeSaved);
 
         return toGetNotice(noticeSaved);
     }
@@ -51,7 +77,7 @@ public class WorkshopNoticeServiceImpl implements WorkshopNoticeService {
     public GetNoticeDto toGetNotice(WorkshopNotice noticeSaved) {
         GetNoticeDto getNoticeDto = new GetNoticeDto();
         getNoticeDto.setWorkshopId(noticeSaved.getWorkshop().getId());
-        getNoticeDto.setImage(noticeSaved.getImage());
+        //getNoticeDto.setImage(noticeSaved.getImage());
         getNoticeDto.setTitle(noticeSaved.getTitle());
         getNoticeDto.setMessage(noticeSaved.getMessage());
         getNoticeDto.setCreatedAt(noticeSaved.getCreatedAt());
@@ -59,6 +85,14 @@ public class WorkshopNoticeServiceImpl implements WorkshopNoticeService {
         getNoticeDto.setActive(noticeSaved.isActive());
         getNoticeDto.setId(noticeSaved.getId());
         getNoticeDto.setRol(noticeSaved.getRol());
+
+        List<String> pictureUUIDs = pictureService.getUUIDsByNoticeId(noticeSaved.getId().intValue());
+        if (!pictureUUIDs.isEmpty()) {
+            getNoticeDto.setImage(pictureUUIDs.get(0));
+        } else {
+            // Opcional: setear un valor por defecto o dejarlo null
+            getNoticeDto.setImage(null);
+        }
 
         return getNoticeDto;
     }
