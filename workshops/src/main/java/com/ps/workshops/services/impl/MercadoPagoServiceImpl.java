@@ -64,9 +64,9 @@ public class MercadoPagoServiceImpl implements MercadoPagoService {
 
         //TODO URL MODIFICAR
         PreferenceBackUrlsRequest preferenceBackUrlsRequest = PreferenceBackUrlsRequest.builder()
-                .success("https://a15b-190-11-137-58.ngrok-free.app/workshops") //TODO CAMBIAR POR MIS URL EN HTTPS
-                .pending("https://a15b-190-11-137-58.ngrok-free.app/workshops") //TODO CAMBIAR POR MIS URL EN HTTPS
-                .failure("https://a15b-190-11-137-58.ngrok-free.app/workshops") //TODO CAMBIAR POR MIS URL EN HTTPS
+                .success("https://b4b1-190-11-137-58.ngrok-free.app/workshops") //TODO CAMBIAR POR MIS URL EN HTTPS
+                .pending("https://b4b1-190-11-137-58.ngrok-free.app/workshops") //TODO CAMBIAR POR MIS URL EN HTTPS
+                .failure("https://b4b1-190-11-137-58.ngrok-free.app/workshops") //TODO CAMBIAR POR MIS URL EN HTTPS
                 .build();
 
         String notificationUrl = BACK_URL + "mp/" + getWxUDto.getId();

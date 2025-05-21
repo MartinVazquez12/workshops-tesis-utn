@@ -11,6 +11,7 @@ import com.ps.workshops.entities.WorkshopAvailability;
 import com.ps.workshops.entities.WorkshopXUser;
 import com.ps.workshops.repositories.WorkshopRepository;
 import com.ps.workshops.repositories.WorkshopXUserRepository;
+import com.ps.workshops.services.PictureService;
 import com.ps.workshops.services.WorkshopXUserService;
 import jakarta.persistence.EntityNotFoundException;
 import jakarta.transaction.Transactional;
@@ -34,13 +35,13 @@ public class WorkshopXUserServiceImpl implements WorkshopXUserService {
 
     private final WorkshopXUserRepository workshopXUserRepository;
     private final WorkshopRepository workshopRepository;
-    private final ModelMapper modelMapper;
+    private final PictureService pictureService;
     private final RestTemplate restTemplate;
 
-    public WorkshopXUserServiceImpl(WorkshopXUserRepository workshopXUserRepository, WorkshopRepository workshopRepository, ModelMapper modelMapper, RestTemplate restTemplate) {
+    public WorkshopXUserServiceImpl(WorkshopXUserRepository workshopXUserRepository, WorkshopRepository workshopRepository, PictureService pictureService, RestTemplate restTemplate) {
         this.workshopXUserRepository = workshopXUserRepository;
         this.workshopRepository = workshopRepository;
-        this.modelMapper = modelMapper;
+        this.pictureService = pictureService;
         this.restTemplate = restTemplate;
     }
 
@@ -98,7 +99,15 @@ public class WorkshopXUserServiceImpl implements WorkshopXUserService {
             getWorkshopDto.setEndDate(workshop.getEndDate());
             getWorkshopDto.setStatus(workshop.getStatus());
             getWorkshopDto.setCreatedByEmployeeId(workshop.getCreatedByEmployeeId());
-            //getWorkshopDto.setLogo(workshop.getLogo());
+
+            List<String> pictureUUIDs = pictureService.getUUIDsByWorkshopId(workshop.getId().intValue());
+            if (!pictureUUIDs.isEmpty()) {
+                getWorkshopDto.setLogo(pictureUUIDs.get(0));
+            } else {
+                // Opcional: setear un valor por defecto o dejarlo null
+                getWorkshopDto.setLogo(null);
+            }
+
             getWorkshopDto.setCreatedAt(workshop.getCreatedAt());
             getWorkshopDto.setDeactivatedAt(workshop.getDeactivatedAt());
             getWorkshopDto.setPrice(workshop.getPrice());
