@@ -4,7 +4,9 @@ import com.ps.workshops.dtos.NoticesDtos.EmailBodyDto;
 import com.ps.workshops.dtos.NoticesDtos.EmailDto;
 import com.ps.workshops.dtos.WxUDtos.UserDto;
 import com.ps.workshops.entities.EmailBody;
+import com.ps.workshops.entities.EmailCount;
 import com.ps.workshops.repositories.EmailBodyRepository;
+import com.ps.workshops.repositories.EmailCountRepository;
 import com.ps.workshops.services.EmailService;
 import jakarta.mail.internet.MimeMessage;
 import org.springframework.core.ParameterizedTypeReference;
@@ -22,6 +24,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
 import java.util.List;
+import java.util.Optional;
 
 @RestController
 @RequestMapping("/email")
@@ -32,12 +35,14 @@ public class EmailController {
     private final EmailService emailService;
     private final RestTemplate restTemplate;
     private final EmailBodyRepository emailBodyRepository;
+    private final EmailCountRepository emailCountRepository;
 
-    public EmailController(JavaMailSender mailSender, RestTemplate restTemplate, EmailBodyRepository emailBodyRepository, EmailService emailService) {
+    public EmailController(JavaMailSender mailSender, RestTemplate restTemplate, EmailBodyRepository emailBodyRepository, EmailService emailService, EmailCountRepository emailCountRepository) {
         this.mailSender = mailSender;
         this.restTemplate = restTemplate;
         this.emailBodyRepository = emailBodyRepository;
         this.emailService = emailService;
+        this.emailCountRepository = emailCountRepository;
     }
 
     @PostMapping("/send-email")
@@ -127,7 +132,7 @@ public class EmailController {
             // Título
             String subject;
             if(configToEmail.getTypeOfEmail().equals("CREADO")){
-                subject = emailBody.getSubject() + " " + userToSend.getFirstName() + " " + userToSend.getLastName() + "!";
+                subject = "!" + emailBody.getSubject() + " " + userToSend.getFirstName() + " " + userToSend.getLastName() + "!";
                 helper.setSubject(subject);
             }
             else {
@@ -154,6 +159,19 @@ public class EmailController {
             helper.addInline("logoImage", logoFile);
 
             mailSender.send(message);
+            Optional<EmailCount> emailCount = emailCountRepository.findById(1L);
+            if(emailCount.isEmpty()){
+                return null;
+            }
+            EmailCount count = emailCount.get();
+            count.setTotalEmails(count.getTotalEmails() + 1);
+            if(configToEmail.getTypeOfEmail().equals("CREADO")){
+                count.setTotalNewAccounts(count.getTotalNewAccounts() + 1);
+            }
+            else {
+                count.setTotalDelAccounts(count.getTotalDelAccounts() + 1);
+            }
+            emailCountRepository.save(count);
             return "Email sent!!";
         } catch (Exception e) {
             return e.getMessage();
@@ -178,6 +196,5 @@ public class EmailController {
         }
         return ResponseEntity.ok(emails);
     }
-
 
 }
