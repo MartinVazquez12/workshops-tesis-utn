@@ -64,16 +64,24 @@ VALUES (6, 2, '2025-06-20', '2025-08-01', 'ACTIVO');
 
 
 -- === VOLUNTEERS ===
-INSERT INTO volunteers (id, workshop_id, description, status, created_at, deactivated_at) VALUES
-                                                                                              (1, 1, 'Ayuda en logística y recepción.', 'created', NOW(), NULL),
-                                                                                              (2, 2, 'Soporte en actividades recreativas.', 'created', NOW(), NULL),
-                                                                                              (3, 3, 'Asistencia en administración y control.', 'created', NOW(), NULL);
-
+INSERT INTO volunteers ( workshop_id, description, status, created_at, deactivated_at) VALUES
+                                                                                              ( 1, 'Ayuda en logística y recepción.', 'Creado', NOW(), NULL),
+                                                                                              ( 2, 'Soporte en actividades recreativas.', 'Creado', NOW(), NULL),
+                                                                                              ( 3, 'Asistencia en administración y control.', 'Creado', NOW(), NULL);
 -- === VOLUNTEERS_USERS ===
-INSERT INTO volunteers_users (id, user_id, volunteer_id, joined_date, status, postulation) VALUES
-                                                                                               (1, 2, 1, '2024-10-01', 'accepted', 'Me interesa colaborar en logística.'),
-                                                                                               (2, 3, 1, '2024-10-02', 'accepted', 'Tengo experiencia previa en recepción.'),
-                                                                                               (3, 4, 2, '2024-10-03', 'pending', 'Quiero participar en actividades recreativas.'),
-                                                                                               (4, 5, 3, '2024-10-04', 'accepted', 'Estoy disponible para tareas administrativas.'),
-                                                                                               (5, 6, 3, '2024-10-05', 'finished', 'Colaboré anteriormente en el taller. Listo para más.');
+INSERT INTO volunteers_users ( user_id, volunteer_id, joined_date, status, postulation) VALUES
+                                                                                               ( 2, 1, '2024-10-01', 'Aceptado', 'Me interesa colaborar en logística.'),
+                                                                                               ( 3, 1, '2024-10-02', 'Aceptado', 'Tengo experiencia previa en recepción.'),
+                                                                                               ( 4, 2, '2024-10-03', 'Pendiente', 'Quiero participar en actividades recreativas.'),
+                                                                                               ( 5, 3, '2024-10-04', 'Rechazado', 'Estoy disponible para tareas administrativas.'),
+                                                                                               ( 6, 3, '2024-10-05', 'Rechazado', 'Colaboré anteriormente en el taller. Listo para más.');
+
+INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
+                                                                                                                               ( 1, 'Inicio del taller', 'El taller comenzará el lunes a las 10:00 hs.', 'Suscriptor', true, NULL, '2025-03-17 14:30:04', NULL, NULL),
+                                                                                                                               ( 2, 'Reunión informativa', 'Habrá una charla de bienvenida este viernes.', 'Suscriptor', true, NULL, '2025-03-21 16:30:04', NULL, NULL),
+                                                                                                                               ( 3, 'Cambio de horario', 'El horario del taller se modificó a las 14:00 hs.', 'Suscriptor', true, NULL, '2025-04-10 10:50:04', NULL, NULL),
+                                                                                                                               ( 1, 'Material requerido', 'Por favor, traer cuaderno y birome para la clase.', 'Suscriptor', true, NULL, '2025-05-17 16:42:14', NULL, NULL),
+                                                                                                                               ( 2, 'Asistencia', 'Confirmá tu asistencia al evento antes del jueves.', 'Suscriptor', true, NULL, '2025-05-19 19:30:06', NULL, NULL);
+
+
 

@@ -1,7 +1,6 @@
 package com.ps.workshops.controllers;
 
-import com.ps.workshops.dtos.ReportsDtos.AverageAgeDto;
-import com.ps.workshops.dtos.ReportsDtos.RegisteredUsersDto;
+import com.ps.workshops.dtos.ReportsDtos.*;
 import com.ps.workshops.dtos.VolunteerDtos.VolunteerReportDto;
 import com.ps.workshops.dtos.WorkshopDtos.GetWorkshopDto;
 import com.ps.workshops.dtos.WxUDtos.UserDto;
@@ -69,6 +68,31 @@ public class ReportController {
         return new ResponseEntity<>(volunteers, HttpStatus.OK);
     }
 
+    @GetMapping("/earnings")
+    public ResponseEntity<List<WorkshopEarningsDto>> getWorkshopsEarnings(){
+        List<WorkshopEarningsDto> earnings = reportService.getWorkshopEarningsForReports();
+        if(earnings == null){
+            return new ResponseEntity<>(null, HttpStatus.NO_CONTENT);
+        }
+        return new ResponseEntity<>(earnings, HttpStatus.OK);
+    }
 
+    @GetMapping("/all-subs")
+    public ResponseEntity<List<WxUReportDto>> getWxUsReports(){
+        List<WxUReportDto> wxus = reportService.getWxUForReports();
+        if(wxus == null){
+            return new ResponseEntity<>(null, HttpStatus.NO_CONTENT);
+        }
+        return new ResponseEntity<>(wxus, HttpStatus.OK);
+    }
+
+    @GetMapping("/notices") //TODO CARGAR DATOS
+    public ResponseEntity<List<NoticesForReportsDto>> getWorkshopsNotices(){
+        List<NoticesForReportsDto> notices = reportService.getNoticesForReports();
+        if(notices == null){
+            return new ResponseEntity<>(null, HttpStatus.NO_CONTENT);
+        }
+        return new ResponseEntity<>(notices, HttpStatus.OK);
+    }
 
 }

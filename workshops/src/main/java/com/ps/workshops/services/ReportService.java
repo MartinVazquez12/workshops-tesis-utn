@@ -1,7 +1,6 @@
 package com.ps.workshops.services;
 
-import com.ps.workshops.dtos.ReportsDtos.AverageAgeDto;
-import com.ps.workshops.dtos.ReportsDtos.RegisteredUsersDto;
+import com.ps.workshops.dtos.ReportsDtos.*;
 import com.ps.workshops.dtos.VolunteerDtos.VolunteerReportDto;
 import com.ps.workshops.dtos.WorkshopDtos.GetWorkshopDto;
 import com.ps.workshops.dtos.WxUDtos.UserDto;
@@ -18,19 +17,10 @@ public interface ReportService {
     EmailCount getEmailCount();
     //Cant voluntariados al mes(Mes/año) (FRONT)
     List<VolunteerReportDto> getVolunteerForReports();
-    //Ganancias aprox talleres
-
-    //Cant subs por taller
-
-    //Cant taller con mas ganancia/subs
-
-    //TODO AÑADIR LOS METODOS SIGUIENTES ACA
+    //Ganancias aprox talleres/cant subs
+    List<WorkshopEarningsDto> getWorkshopEarningsForReports();
+    //subs por periodo (con nombre taller)
+    List<WxUReportDto> getWxUForReports();
     //Cant Avisos por taller(Mes/año) (FRONT)
-
-    //Preguntas al FAQ
+    List<NoticesForReportsDto> getNoticesForReports();
 }
-
-
-
-//List<UserDto> getNewRegisteredUsersInMonth(Long month, Long year); //Desde el front
-//List<UserDto> getNewUsersInSelectedMonthAndYear(Long month, Long year); /Desde el front

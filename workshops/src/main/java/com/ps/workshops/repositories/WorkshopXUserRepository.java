@@ -15,5 +15,4 @@ public interface WorkshopXUserRepository extends JpaRepository<WorkshopXUser, Lo
     List<WorkshopXUser> findByExpirationDateBeforeAndStatusNot(LocalDate date, String status);
     @Query("SELECT COUNT(DISTINCT w.userId) FROM WorkshopXUser w WHERE LOWER(w.status) = 'activo'")
     long countDistinctActiveUsers();
-
 }

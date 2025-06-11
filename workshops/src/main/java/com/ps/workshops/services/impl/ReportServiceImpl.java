@@ -1,8 +1,6 @@
 package com.ps.workshops.services.impl;
 
-import com.ps.workshops.dtos.ReportsDtos.AverageAgeDto;
-import com.ps.workshops.dtos.ReportsDtos.RegisteredUsersDto;
-import com.ps.workshops.dtos.ReportsDtos.UserAgeDto;
+import com.ps.workshops.dtos.ReportsDtos.*;
 import com.ps.workshops.dtos.VolunteerDtos.VolunteerReportDto;
 import com.ps.workshops.dtos.WorkshopDtos.GetWorkshopDto;
 import com.ps.workshops.dtos.WxUDtos.UserDto;
@@ -173,6 +171,72 @@ public class ReportServiceImpl implements ReportService {
         }
 
         return volunteerReportDtos;
+    }
+
+    @Override
+    public List<WorkshopEarningsDto> getWorkshopEarningsForReports() {
+        List<Workshop> workshops = workshopRepository.findAll();
+        List<WorkshopEarningsDto> workshopEarningsDtos = new ArrayList<>();
+
+        for(Workshop workshop : workshops){
+            WorkshopEarningsDto dto = new WorkshopEarningsDto();
+            dto.setName(workshop.getName());
+            dto.setWorkshopType(workshop.getWorkshopType().getType());
+            dto.setStatus(workshop.getStatus());
+            List<WorkshopXUser> workshopXUsers = workshopXUserRepository.findByWorkshopIdAndStatus(workshop.getId(), "ACTIVO");
+            dto.setEarningsAprox(workshop.getPrice() * workshopXUsers.size());
+            dto.setEnrolledCount((long) workshopXUsers.size());
+            workshopEarningsDtos.add(dto);
+        }
+
+        return workshopEarningsDtos;
+    }
+
+    @Override
+    public List<WxUReportDto> getWxUForReports() {
+        List<WorkshopXUser> workshopXUsers = workshopXUserRepository.findAll();
+        List<WxUReportDto> wxUReportDtos = new ArrayList<>();
+
+        List<UserDto> users = getUsers();
+        List<Workshop> workshops = workshopRepository.findAll();
+
+        Map<Long, UserDto> userMap = users.stream()
+                .collect(Collectors.toMap(UserDto::getId, Function.identity()));
+
+        Map<Long, Workshop> worshopMap = workshops.stream()
+                .collect(Collectors.toMap(Workshop::getId, Function.identity()));
+
+        for(WorkshopXUser workshopXUser : workshopXUsers){
+            UserDto user = userMap.get(workshopXUser.getUserId());
+            Workshop workshop = worshopMap.get(workshopXUser.getWorkshopId());
+
+            if (user != null && workshop != null) {
+                WxUReportDto dto = new WxUReportDto();
+                dto.setFullName(user.getFirstName() + " " + user.getLastName());
+                dto.setWorkshopName(workshop.getName());
+                dto.setStatus(workshopXUser.getStatus());
+                dto.setEnrollmentDate(workshopXUser.getEnrollmentDate());
+                wxUReportDtos.add(dto);
+            }
+        }
+
+        return wxUReportDtos;
+    }
+
+    @Override
+    public List<NoticesForReportsDto> getNoticesForReports() {
+        List<WorkshopNotice> notices = workshopNoticeRepository.findAll();
+        List<NoticesForReportsDto> noticesForReportsDtos = new ArrayList<>();
+        for(WorkshopNotice notice : notices){
+            NoticesForReportsDto dto = new NoticesForReportsDto();
+            dto.setWorkshopName(notice.getWorkshop().getName());
+            dto.setActive(notice.isActive());
+            dto.setTitle(notice.getTitle());
+            dto.setCreatedAt(notice.getCreatedAt());
+            noticesForReportsDtos.add(dto);
+        }
+
+        return noticesForReportsDtos;
     }
 
 
