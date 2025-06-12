@@ -176,6 +176,12 @@ public class WorkshopXUserServiceImpl implements WorkshopXUserService {
         WorkshopXUser workshopXUser = this.workshopXUserRepository.findById(wxuId).orElseThrow(() -> new ResponseStatusException(
                 HttpStatus.NOT_FOUND, "aaaaaaaaaaaaaaaa"));
 
+        // ✅ Ya está activo, no hacer nada
+        if ("ACTIVO".equalsIgnoreCase(workshopXUser.getStatus())) {
+            System.out.println("El usuario ya está activo en este taller, omitiendo duplicado.");
+            return;
+        }
+
         workshopXUser.setStatus("ACTIVO");
         workshopXUser.setEnrollmentDate(LocalDate.now());
         workshopXUser.setExpirationDate(LocalDate.now().plusDays(30));
