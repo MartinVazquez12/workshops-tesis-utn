@@ -132,7 +132,8 @@ public class TokenEmailServiceImpl implements TokenEmailService {
             //TODO LINK DE NGROK SI ESTA LEVANTADO
             String resetLinkHtml = "";
             if (token != null && !token.isBlank()) {
-                String link = "https://4ee4-190-11-137-58.ngrok-free.app/change-password?token=" + token;
+                //String link = "https://4ee4-190-11-137-58.ngrok-free.app/change-password?token=" + token;
+                String link = "http://localhost:4200/change-password?token=" + token;
                 resetLinkHtml = "<p>" +
                         "<a href=\"" + link + "\" style=\"display: inline-block; padding: 10px 20px; background-color: #009872; color: white; text-decoration: none; border-radius: 5px;\">" +
                         "Cambiar contraseña" +

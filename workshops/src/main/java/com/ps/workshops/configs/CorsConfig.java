@@ -13,8 +13,8 @@ public class CorsConfig {
             @Override
             public void addCorsMappings(CorsRegistry registry) {
                 registry.addMapping("/**")
-                        //.allowedOrigins("http://localhost:4200") //TODO URL MODIFICAR
-                        .allowedOrigins("https://4ee4-190-11-137-58.ngrok-free.app/")
+                        .allowedOrigins("http://localhost:4200") //TODO URL MODIFICAR
+                        //.allowedOrigins("https://4ee4-190-11-137-58.ngrok-free.app/")
                         .allowedMethods("*")
                         .allowedHeaders("*")
                         .allowCredentials(true);
