@@ -78,7 +78,7 @@ INSERT INTO workshops (
     name, description, max_capacity, enrolled_count, start_date, end_date,
     status, created_by_employee_id, created_at, deactivated_at, price, workshop_type_id, picture_id
 ) VALUES (
-             'Taller de Carpintería Básica', 'Aprendé a trabajar con madera desde cero', 20, 4,
+             'Taller de Carpintería Básica', 'Aprendé a trabajar con madera desde cero', 20, 2,
              '2025-06-01', '2025-07-01', 1, 101, '2025-05-15 10:00:09', NULL, 5000.0, 3, 1
          );
 
@@ -87,7 +87,7 @@ INSERT INTO workshops (
     name, description, max_capacity, enrolled_count, start_date, end_date,
     status, created_by_employee_id, created_at, deactivated_at, price, workshop_type_id, picture_id
 ) VALUES (
-             'Curso de Cerámica', 'Modelado y horneado de piezas de cerámica', 15, 3,
+             'Curso de Cerámica', 'Modelado y horneado de piezas de cerámica', 15, 2,
              '2025-06-10', '2025-07-15', 1, 102, '2025-05-16 11:00:05', NULL, 6000.0, 4, 2
          );
 
@@ -105,7 +105,7 @@ INSERT INTO workshops (
     name, description, max_capacity, enrolled_count, start_date, end_date,
     status, created_by_employee_id, created_at, deactivated_at, price, workshop_type_id, picture_id
 ) VALUES (
-             'Taller de Manualidades Básico', 'Aprendé a trabajar con diferentes manualidades desde cero', 40, 3,
+             'Taller de Manualidades Básico', 'Aprendé a trabajar con diferentes manualidades desde cero', 40, 2,
              '2025-06-01', '2025-07-01', 1, 101, '2025-05-15 10:00:09', NULL, 4000.0, 14, 4
          );
 
@@ -114,7 +114,7 @@ INSERT INTO workshops (
     name, description, max_capacity, enrolled_count, start_date, end_date,
     status, created_by_employee_id, created_at, deactivated_at, price, workshop_type_id, picture_id
 ) VALUES (
-             'Taller de Fotografía Intermedio', 'Un espacio para el desarrollo de la practica de toma de fotografias', 15, 3,
+             'Taller de Fotografía Intermedio', 'Un espacio para el desarrollo de la practica de toma de fotografias', 15, 2,
              '2025-06-10', '2025-07-15', 1, 102, '2025-05-16 11:00:05', NULL, 6000.0, 6, 5
          );
 
@@ -125,7 +125,7 @@ INSERT INTO workshops (
 ) VALUES (
              'Taller de Ritmos Folcloricos',
              'Aprendé los pasos básicos y coreografías de folclore en un ambiente distendido. No necesitás experiencia previa, solo ganas de moverte y disfrutar de la música. Clases semanales con prácticas grupales y exhibiciones mensuales abiertas al público.',
-             20, 8, '2025-08-10', '2025-10-15', 1, 103, '2025-07-15 14:10:01', NULL, 7200.0, 13, 6
+             20, 5, '2025-08-10', '2025-10-15', 1, 103, '2025-07-15 14:10:01', NULL, 7200.0, 13, 6
          );
 
 -- Taller 7: Deportivo
@@ -135,7 +135,7 @@ INSERT INTO workshops (
 ) VALUES (
              'Entrenamiento Funcional para Principiantes',
              'Fortalecé tu cuerpo, mejorá tu resistencia y ganá energía con un plan de entrenamiento adaptado para todos los niveles. Las clases combinan ejercicios aeróbicos, fuerza y movilidad, en grupo reducido con seguimiento personalizado y progresivo.',
-             25, 2, '2025-08-01', '2025-09-30', 1, 101, '2025-07-10 09:00:06', NULL, 6800.0, 8, 7
+             25, 1, '2025-08-01', '2025-09-30', 1, 101, '2025-07-10 09:00:06', NULL, 6800.0, 8, 7
          );
 
 -- Taller 8: Teatro
@@ -155,7 +155,7 @@ INSERT INTO workshops (
 ) VALUES (
              'Fotografía: Capturá Momentos Increíbles',
              'Aprendé a tomar fotos impactantes usando cámara. Se abordan conceptos básicos de composición, luz, encuadre y edición con apps gratuitas. Ideal para quienes quieren mejorar sus fotos en redes sociales para su negocio.',
-             15, 0, '2025-08-12', '2025-09-30', 1, 104, '2025-07-20 10:30:10', NULL, 5500.0, 6, NULL
+             15, 1, '2025-08-12', '2025-09-30', 1, 104, '2025-07-20 10:30:10', NULL, 5500.0, 6, NULL
          );
 
 -- Taller 10: Yoga (1)
@@ -262,126 +262,127 @@ INSERT INTO workshop_availabilities (workshop_id, day_of_week, start_time, end_t
 
 
 --WORKSHOP X USER
+-- Suscripciones que empiezan en julio y terminan en agosto (ACTIVAS)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (1, 1, '2025-06-01', '2025-07-01', 'ACTIVO');
+VALUES (1, 1, '2025-07-01', '2025-08-01', 'ACTIVO');
 
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (1, 2, '2025-06-01', '2025-07-01', 'ACTIVO');
+VALUES (1, 2, '2025-07-02', '2025-08-02', 'ACTIVO');
 
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (1,9, '2025-06-01', '2025-07-01', 'ACTIVO');
+VALUES (1, 9, '2025-07-06', '2025-08-06', 'ACTIVO');
+
+-- Suscripciones que empezaron antes y ya están finalizadas
+INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
+VALUES (1, 7, '2025-06-01', '2025-07-01', 'FINALIZADO');
 
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (1, 7, '2025-06-01', '2025-07-01', 'ACTIVO');
+VALUES (2, 1, '2025-05-15', '2025-06-15', 'FINALIZADO');
 
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (2, 1, '2025-06-01', '2025-07-01', 'ACTIVO');
+VALUES (3, 1, '2025-05-20', '2025-06-20', 'FINALIZADO');
 
+-- user4-taller1 (finalizada)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (3, 1, '2025-06-01', '2025-07-01', 'ACTIVO');
+VALUES (4, 1, '2025-06-01', '2025-07-01', 'FINALIZADO');
 
--- user4-taller1
+-- user5-taller2 (finalizada)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (4, 1, '2025-06-01', '2025-07-01', 'ACTIVO');
+VALUES (5, 2, '2025-06-10', '2025-07-10', 'FINALIZADO');
 
--- user5-taller2
+-- user6-taller2 (activa - empieza en julio)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (5, 2, '2025-06-10', '2025-07-15', 'ACTIVO');
+VALUES (6, 2, '2025-07-15', '2025-08-15', 'ACTIVO');
 
--- user6-taller3
+-- Suscripciones para talleres 1, 2, 3
+-- user7-taller1 (finalizada)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (6, 2, '2025-06-20', '2025-08-01', 'ACTIVO');
+VALUES (7, 1, '2025-06-15', '2025-07-15', 'FINALIZADO');
 
--- Suscripciones para talleres 1, 2, 3 (1 suscriptor cada uno)
--- user7-taller1
+-- user8-taller2 (finalizada)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (7, 1, '2025-05-15', '2025-07-15', 'ACTIVO');
+VALUES (8, 2, '2025-05-20', '2025-06-20', 'FINALIZADO');
 
--- user8-taller2
+-- user9-taller3 (activa - empieza en julio)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (8, 2, '2025-05-20', '2025-07-20', 'ACTIVO');
+VALUES (9, 3, '2025-07-10', '2025-08-10', 'ACTIVO');
 
--- user9-taller3
+-- Taller 4 (2 activas, 1 finalizada)
+-- user10-taller4 (activa)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (9, 3, '2025-05-25', '2025-07-25', 'ACTIVO');
+VALUES (10, 4, '2025-07-05', '2025-08-05', 'ACTIVO');
 
--- Taller 4 (3 suscriptores: users 10, 11, 12)
--- user10-taller4
+-- user11-taller4 (activa)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (10, 4, '2025-06-01', '2025-08-01', 'ACTIVO');
+VALUES (11, 4, '2025-07-08', '2025-08-08', 'ACTIVO');
 
--- user11-taller4
+-- user12-taller4 (finalizada)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (11, 4, '2025-06-03', '2025-08-03', 'ACTIVO');
+VALUES (12, 4, '2025-06-05', '2025-07-05', 'FINALIZADO');
 
--- user12-taller4
+-- Taller 5 (2 activas, 1 finalizada)
+-- user13-taller5 (activa)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (12, 4, '2025-06-05', '2025-08-05', 'ACTIVO');
+VALUES (13, 5, '2025-07-12', '2025-08-12', 'ACTIVO');
 
--- Taller 5 (3 suscriptores: users 13, 14, 15)
--- user13-taller5
+-- user14-taller5 (activa)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (13, 5, '2025-06-08', '2025-08-08', 'ACTIVO');
+VALUES (14, 5, '2025-07-18', '2025-08-18', 'ACTIVO');
 
--- user14-taller5
+-- user15-taller5 (finalizada)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (14, 5, '2025-06-10', '2025-08-10', 'ACTIVO');
+VALUES (15, 5, '2025-06-12', '2025-07-12', 'FINALIZADO');
 
--- user15-taller5
+-- Taller 6 (5 activas, 3 finalizadas)
+-- user7-taller6 (activa)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (15, 5, '2025-06-12', '2025-08-12', 'ACTIVO');
+VALUES (7, 6, '2025-07-20', '2025-08-20', 'ACTIVO');
 
--- Taller 6 (8 suscriptores: users 7, 8, 9, 10, 11, 12, 13, 16)
--- user7-taller6 (segunda suscripción)
+-- user8-taller6 (activa)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (7, 6, '2025-06-15', '2025-08-15', 'ACTIVO');
+VALUES (8, 6, '2025-07-22', '2025-08-22', 'ACTIVO');
 
--- user8-taller6 (segunda suscripción)
+-- user9-taller6 (activa)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (8, 6, '2025-06-16', '2025-08-16', 'ACTIVO');
+VALUES (9, 6, '2025-07-25', '2025-08-25', 'ACTIVO');
 
--- user9-taller6 (segunda suscripción)
+-- user10-taller6 (finalizada)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (9, 6, '2025-06-17', '2025-08-17', 'ACTIVO');
+VALUES (10, 6, '2025-06-18', '2025-07-18', 'FINALIZADO');
 
--- user10-taller6 (segunda suscripción)
+-- user11-taller6 (finalizada)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (10, 6, '2025-06-18', '2025-08-18', 'ACTIVO');
+VALUES (11, 6, '2025-06-19', '2025-07-19', 'FINALIZADO');
 
--- user11-taller6 (segunda suscripción)
+-- user12-taller6 (finalizada)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (11, 6, '2025-06-19', '2025-08-19', 'ACTIVO');
+VALUES (12, 6, '2025-06-20', '2025-07-20', 'FINALIZADO');
 
--- user12-taller6 (segunda suscripción)
+-- user13-taller6 (activa)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (12, 6, '2025-06-20', '2025-08-20', 'ACTIVO');
+VALUES (13, 6, '2025-07-28', '2025-08-28', 'ACTIVO');
 
--- user13-taller6 (segunda suscripción)
+-- user16-taller6 (activa)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (13, 6, '2025-06-21', '2025-08-21', 'ACTIVO');
+VALUES (16, 6, '2025-07-30', '2025-08-30', 'ACTIVO');
 
--- user16-taller6
+-- Taller 7 (1 activa, 1 finalizada)
+-- user14-taller7 (finalizada)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (16, 6, '2025-06-22', '2025-08-22', 'ACTIVO');
+VALUES (14, 7, '2025-06-24', '2025-07-24', 'FINALIZADO');
 
--- Taller 7 (2 suscriptores: users 14, 15)
--- user14-taller7 (segunda suscripción)
+-- user15-taller7 (activa)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (14, 7, '2025-06-25', '2025-08-25', 'ACTIVO');
+VALUES (15, 7, '2025-07-26', '2025-08-26', 'ACTIVO');
 
--- user15-taller7 (segunda suscripción)
+-- Taller 8 (2 activas)
+-- user7-taller8 (activa)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (15, 7, '2025-06-26', '2025-08-26', 'ACTIVO');
+VALUES (7, 8, '2025-07-23', '2025-08-23', 'ACTIVO');
 
--- Taller 8 (2 suscriptores: users 7, 16)
--- user7-taller8 (tercera suscripción)
+-- user16-taller8 (activa)
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (7, 8, '2025-06-28', '2025-08-28', 'ACTIVO');
-
--- user16-taller8 (segunda suscripción)
-INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
-VALUES (16, 8, '2025-06-29', '2025-08-29', 'ACTIVO');
-
+VALUES (16, 8, '2025-07-24', '2025-08-24', 'ACTIVO');
 
 
 
@@ -442,13 +443,65 @@ INSERT INTO volunteers_users ( user_id, volunteer_id, joined_date, status, postu
 
 
 
---AVISOS TODO: Agregar 10 más
+--AVISOS
+-- Avisos para Taller 1: Carpintería Básica
 INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
-                                                                                                                               ( 1, 'Inicio del taller', 'El taller comenzará el lunes a las 10:00 hs.', 'Suscriptor', true, NULL, '2025-03-17 14:30:04', NULL, NULL),
-                                                                                                                               ( 2, 'Reunión informativa', 'Habrá una charla de bienvenida este viernes.', 'Suscriptor', true, NULL, '2025-03-21 16:30:04', NULL, NULL),
-                                                                                                                               ( 3, 'Cambio de horario', 'El horario del taller se modificó a las 14:00 hs.', 'Suscriptor', true, NULL, '2025-04-10 10:50:04', NULL, NULL),
-                                                                                                                               ( 1, 'Material requerido', 'Por favor, traer cuaderno y birome para la clase.', 'Suscriptor', true, NULL, '2025-05-17 16:42:14', NULL, NULL),
-                                                                                                                               ( 2, 'Asistencia', 'Confirmá tu asistencia al evento antes del jueves.', 'Suscriptor', true, NULL, '2025-05-19 19:30:06', NULL, NULL);
+                                                                                                                            ( 1, 'Inicio del taller de carpintería', 'El taller comenzará el 1 de junio. Recordá traer ropa cómoda y cerrada para trabajar con madera de forma segura.', 'Suscriptor', true, NULL, '2025-05-20 09:00:02', NULL, NULL),
+                                                                                                                            ( 1, 'Materiales incluidos', 'Todas las herramientas y maderas están incluidas en el precio. Solo necesitás traer ganas de aprender carpintería desde cero.', 'Suscriptor', true, NULL, '2025-06-22 10:30:10', NULL, NULL);
 
+-- Avisos para Taller 2: Cerámica
+INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
+                                                                                                                            ( 2, 'Preparación para cerámica', 'El curso inicia el 10 de junio. Traé ropa vieja que se pueda ensuciar para trabajar con arcilla y esmaltes.', 'Suscriptor', true, NULL, '2025-04-25 11:00:02', NULL, NULL),
+                                                                                                                            ( 2, 'Proceso de horneado', 'Las piezas se hornean semanalmente. Podrás llevarte tus creaciones terminadas al finalizar cada módulo del curso.', 'Suscriptor', true, NULL, '2025-06-28 14:15:07', NULL, NULL);
+
+-- Avisos para Taller 3: Dibujo Intermedio
+INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
+                                                                                                                            ( 3, 'Materiales de dibujo', 'Para el taller necesitarás lápices HB, 2B, 4B, goma de borrar y papel específico. Lista completa disponible en secretaría.', 'Suscriptor', true, NULL, '2025-06-01 08:30:01', NULL, NULL),
+                                                                                                                            ( 3, 'Técnicas a desarrollar', 'Trabajaremos claroscuro, perspectiva y anatomía básica. El taller combina teoría y mucha práctica para todos los niveles.', 'Suscriptor', true, NULL, '2025-06-05 16:00:20', NULL, NULL);
+
+-- Avisos para Taller 4: Manualidades Básico
+INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
+                                                                                                                            ( 4, 'Variedad de técnicas', 'Aprenderemos scrapbooking, decoupage, tejido básico y más. Cada clase exploraremos una técnica diferente de manualidades.', 'Suscriptor', true, NULL, '2025-05-18 13:45:11', NULL, NULL),
+                                                                                                                            ( 4, 'Proyectos personales', 'Podrás crear regalos únicos y decoraciones para tu hogar. Todos los materiales están incluidos en el precio del taller.', 'Suscriptor', true, NULL, '2025-05-21 12:00:21', NULL, NULL);
+
+-- Avisos para Taller 5: Fotografía Intermedio
+INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
+                                                                                                                            ( 5, 'Equipo fotográfico', 'Traé tu cámara o celular con buena cámara. Trabajaremos tanto con equipos profesionales como con fotografía móvil.', 'Suscriptor', true, NULL, '2025-05-30 10:15:03', NULL, NULL),
+                                                                                                                            ( 5, 'Salidas fotográficas', 'Incluye prácticas al aire libre para capturar diferentes tipos de luz natural. Programaremos salidas grupales los sábados.', 'Suscriptor', true, NULL, '2025-06-02 15:30:44', NULL, NULL);
+
+-- Avisos para Taller 6: Ritmos Folclóricos
+INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
+                                                                                                                            ( 6, 'Ropa para danza', 'Usá ropa cómoda y zapatillas adecuadas para bailar. No necesitás experiencia previa, solo ganas de disfrutar el folclore.', 'Suscriptor', true, NULL, '2025-08-01 09:00:03', NULL, NULL),
+                                                                                                                            ( 6, 'Exhibición mensual', 'Cada mes haremos una muestra abierta al público. Es opcional participar, pero es una linda oportunidad para mostrar lo aprendido.', 'Suscriptor', true, NULL, '2025-08-05 18:00:22', NULL, NULL);
+
+-- Avisos para Taller 7: Entrenamiento Funcional
+INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
+                                                                                                                            ( 7, 'Preparación física', 'Traé ropa deportiva, zapatillas y botella de agua. El entrenamiento se adapta a tu nivel actual de condición física.', 'Suscriptor', true, NULL, '2025-07-25 07:30:03', NULL, NULL),
+                                                                                                                            ( 7, 'Seguimiento personalizado', 'Cada participante tendrá un plan progresivo individual. Evaluamos tu avance cada dos semanas para ajustar ejercicios.', 'Suscriptor', true, NULL, '2025-07-28 19:00:23', NULL, NULL);
+
+-- Avisos para Taller 8: Teatro Juvenil
+INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
+                                                                                                                            ( 8, 'Dinámicas teatrales', 'Trabajaremos expresión corporal, voz e improvisación. Ambiente relajado y divertido para explorar tu creatividad escénica.', 'Suscriptor', true, NULL, '2025-07-30 14:00:11', NULL, NULL),
+                                                                                                                            ( 8, 'Obra final', 'Al finalizar montaremos una obra breve que presentaremos a familiares y amigos. Participación voluntaria en la muestra final.', 'Suscriptor', true, NULL, '2025-08-02 16:45:50', NULL, NULL);
+
+-- Avisos para Taller 9: Fotografía con Cámara
+INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
+                                                                                                                            ( 9, 'Composición fotográfica', 'Aprenderás regla de tercios, uso de luz natural y edición básica. Ideal para mejorar fotos de productos y redes sociales.', 'Suscriptor', true, NULL, '2025-08-08 11:30:11', NULL, NULL),
+                                                                                                                            ( 9, 'Apps de edición', 'Enseñamos edición con aplicaciones gratuitas como VSCO y Snapseed. Tus fotos tendrán un acabado más profesional.', 'Suscriptor', true, NULL, '2025-08-10 13:15:03', NULL, NULL);
+
+-- Avisos para Taller 10: Yoga Suave
+INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
+                                                                                                                            ( 10, 'Relajación y bienestar', 'Traé mat de yoga o toalla grande. Las clases combinan posturas suaves, respiración consciente y relajación profunda.', 'Suscriptor', true, NULL, '2025-08-10 08:00:11', NULL, NULL),
+                                                                                                                            ( 10, 'Sin experiencia previa', 'Todas las posturas se adaptan a tu flexibilidad actual. El objetivo es reconectarte contigo mismo a través del movimiento.', 'Suscriptor', true, NULL, '2025-08-12 20:00:11', NULL, NULL);
+
+-- Avisos para Taller 11: Arte Para Niños
+INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
+                                                                                                                            ( 11, 'Creatividad infantil', 'Los niños explorarán pintura, dibujo y collage con materiales seguros. Cada clase es una nueva aventura artística.', 'Suscriptor', true, NULL, '2025-08-05 15:30:11', NULL, NULL),
+                                                                                                                            ( 11, 'Expresión personal', 'Fomentamos la creatividad libre sin presiones. Los chicos se llevan sus obras a casa para compartir con la familia.', 'Suscriptor', true, NULL, '2025-08-07 17:00:11', NULL, NULL);
+
+-- Avisos para Taller 12: Música con Instrumentos
+INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
+                                                                                                                            ( 12, 'Instrumentos disponibles', 'Tenemos teclados, guitarras y percusión menor. No necesitás saber música, empezamos desde cero con ritmos básicos.', 'Suscriptor', true, NULL, '2025-08-15 12:45:11', NULL, NULL),
+                                                                                                                            ( 12, 'Aprendizaje grupal', 'Las clases son dinámicas y participativas. Aprenderás mientras tocas con otros compañeros en un ambiente amigable y relajado.', 'Suscriptor', true, NULL, '2025-08-16 14:30:11', NULL, NULL);
 
 
