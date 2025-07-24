@@ -30,7 +30,7 @@ INSERT INTO emailbodies (subject, text, type) VALUES
     ('Cuenta eliminada', 'Tu cuenta ha sido eliminada del sistema.', 'ELIMINADO');
 
 INSERT INTO email_count (total_emails, total_new_accounts, total_del_accounts, total_change_passwords)
-VALUES (11, 6, 3, 2);
+VALUES (26, 21, 4, 1);
 
 
 
@@ -45,17 +45,27 @@ INSERT INTO pictures (picture_url) VALUES ('{"uuid":"5a01f354-94df-4aee-a4f2-1ba
 INSERT INTO pictures (picture_url) VALUES ('{"uuid":"13a45e8a-d768-41fe-9f69-01f3a6f6d09e"}'); -- Danza
 INSERT INTO pictures (picture_url) VALUES ('{"uuid":"f915b82c-ee06-4c6e-ad8a-1df87f1012db"}'); -- Deportivo
 INSERT INTO pictures (picture_url) VALUES ('{"uuid":"852405ee-3ff7-4591-abd2-e2bee58561b2"}'); -- Teatro
+/*TODO: Subir imagenes al file-manager
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Fotografia
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Yoga
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca}'); --Arte
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Musica
+*/
 
---MAC
+--MAC TODO: Subir imagenes y pegar su uuid
 /*
-INSERT INTO pictures (picture_url) VALUES (''); --Carpinteria
-INSERT INTO pictures (picture_url) VALUES (''); --Ceramica
-INSERT INTO pictures (picture_url) VALUES (''); --Dibujo
-INSERT INTO pictures (picture_url) VALUES (''); --Manualidades
-INSERT INTO pictures (picture_url) VALUES (''); --Fotografia
-INSERT INTO pictures (picture_url) VALUES (''); --Danza
-INSERT INTO pictures (picture_url) VALUES (''); --Deportivo
-INSERT INTO pictures (picture_url) VALUES (''); --Deporte
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Carpinteria
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Ceramica
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Dibujo
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Manualidades
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Fotografia
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Danza
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Deportivo
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Deporte
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Fotografia
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Yoga
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca}'); --Arte
+INSERT INTO pictures (picture_url) VALUES ('{"uuid":"aca"}'); --Musica
 */
 
 
@@ -139,6 +149,46 @@ INSERT INTO workshops (
          );
 
 
+INSERT INTO workshops (
+    name, description, max_capacity, enrolled_count, start_date, end_date,
+    status, created_by_employee_id, created_at, deactivated_at, price, workshop_type_id, picture_id
+) VALUES (
+             'Fotografía: Capturá Momentos Increíbles',
+             'Aprendé a tomar fotos impactantes usando cámara. Se abordan conceptos básicos de composición, luz, encuadre y edición con apps gratuitas. Ideal para quienes quieren mejorar sus fotos en redes sociales para su negocio.',
+             15, 0, '2025-08-12', '2025-09-30', 1, 104, '2025-07-20 10:30:10', NULL, 5500.0, 6, NULL
+         );
+
+-- Taller 10: Yoga (1)
+INSERT INTO workshops (
+    name, description, max_capacity, enrolled_count, start_date, end_date,
+    status, created_by_employee_id, created_at, deactivated_at, price, workshop_type_id, picture_id
+) VALUES (
+             'Yoga Suave para el Bienestar Diario',
+             'Clases diseñadas para reducir el estrés, mejorar la flexibilidad y fomentar el equilibrio cuerpo-mente. No se requiere experiencia previa. Ideal para personas que buscan reconectarse con su cuerpo a través de la respiración consciente y el movimiento suave.',
+             20, 0, '2025-08-15', '2025-10-10', 1, 105, '2025-07-21 09:15:10', NULL, 6000.0, 1, NULL
+         );
+
+-- Taller 11: Arte Para Niños (12)
+INSERT INTO workshops (
+    name, description, max_capacity, enrolled_count, start_date, end_date,
+    status, created_by_employee_id, created_at, deactivated_at, price, workshop_type_id, picture_id
+) VALUES (
+             'Explorando el Arte: Pintura y Creatividad Infantil',
+             'Un espacio pensado para que niñas y niños desarrollen su creatividad a través de actividades de dibujo, pintura y collage. Se estimula la expresión personal con técnicas simples, materiales seguros y juegos artísticos en grupo.',
+             25, 0, '2025-08-10', '2025-09-25', 1, 106, '2025-07-22 14:00:05', NULL, 4800.0, 12, NULL
+         );
+
+-- Taller 12: Música (11)
+INSERT INTO workshops (
+    name, description, max_capacity, enrolled_count, start_date, end_date,
+    status, created_by_employee_id, created_at, deactivated_at, price, workshop_type_id, picture_id
+) VALUES (
+             'Introducción a la Música con Instrumentos Básicos',
+             'Aprendé ritmos, melodías y coordinación con instrumentos como teclado, guitarra y percusión menor. No se requiere saber música. Ideal para quienes desean comenzar desde cero en un entorno grupal y amigable.',
+             18, 0, '2025-08-18', '2025-10-12', 1, 107, '2025-07-23 11:10:05', NULL, 6200.0, 11, NULL
+         );
+
+
 
 -- TALLER 1 - Lunes, Miércoles, Viernes
 INSERT INTO workshop_availabilities (workshop_id, day_of_week, start_time, end_time) VALUES
@@ -190,10 +240,40 @@ INSERT INTO workshop_availabilities (workshop_id, day_of_week, start_time, end_t
                                                                                          (8, 'Jueves', '15:00:00', '17:00:00'),
                                                                                          (8, 'Sábado', '15:00:00', '17:00:00');
 
+--Taller 9: Fotografia (6)
+INSERT INTO workshop_availabilities (workshop_id, day_of_week, start_time, end_time) VALUES
+                                                                                         (9, 'Lunes', '18:00:00', '20:00:00'),
+                                                                                         (9, 'Miércoles', '18:00:00', '20:00:00');
 
+--Taller 10: Yoga (1)
+INSERT INTO workshop_availabilities (workshop_id, day_of_week, start_time, end_time) VALUES
+                                                                                         (10, 'Martes', '18:00:00', '20:00:00'),
+                                                                                         (10, 'Jueves', '18:00:00', '20:00:00');
+
+--Taller 11: Arte Para Niños (12)
+INSERT INTO workshop_availabilities (workshop_id, day_of_week, start_time, end_time) VALUES
+                                                                                         (11, 'Lunes', '18:00:00', '20:00:00'),
+                                                                                         (11, 'Miércoles', '18:00:00', '20:00:00');
+
+--Taller 12: Musica (11)
+INSERT INTO workshop_availabilities (workshop_id, day_of_week, start_time, end_time) VALUES
+                                                                                         (12, 'Jueves', '19:00:00', '20:00:00'),
+                                                                                         (12, 'Sábado', '19:00:00', '20:00:00');
 
 
 --WORKSHOP X USER
+INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
+VALUES (1, 1, '2025-06-01', '2025-07-01', 'ACTIVO');
+
+INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
+VALUES (1, 2, '2025-06-01', '2025-07-01', 'ACTIVO');
+
+INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
+VALUES (1,9, '2025-06-01', '2025-07-01', 'ACTIVO');
+
+INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
+VALUES (1, 7, '2025-06-01', '2025-07-01', 'ACTIVO');
+
 INSERT INTO workshop_users (user_id, workshop_id, enrollment_date, expiration_date, status)
 VALUES (2, 1, '2025-06-01', '2025-07-01', 'ACTIVO');
 
@@ -308,17 +388,25 @@ VALUES (16, 8, '2025-06-29', '2025-08-29', 'ACTIVO');
 
 
 
-
-
-
-
 -- === VOLUNTEERS ===
-INSERT INTO volunteers ( workshop_id, description, status, created_at, deactivated_at) VALUES
-                                                                                              ( 1, 'Ayuda en logística y recepción.', 'Creado', NOW(), NULL),
-                                                                                              ( 6, 'Soporte en actividades recreativas.', 'Creado', NOW(), NULL),
-                                                                                              ( 3, 'Asistencia en administración y control.', 'Creado', NOW(), NULL);
+INSERT INTO volunteers (workshop_id, description, status, created_at, deactivated_at) VALUES
+-- Taller 1: Carpintería Básica
+(1, 'Colaboración en la preparación de materiales, orden del espacio de trabajo y asistencia en el registro de participantes.', 'Creado', NOW(), NULL),
 
+-- Taller 2: Cerámica
+(2, 'Apoyo en la organización de materiales, limpieza de herramientas y acompañamiento en tareas simples durante las clases.', 'Creado', NOW(), NULL),
 
+-- Taller 3: Dibujo Intermedio
+(3, 'Asistencia en el armado del aula, control de inscripciones y entrega de materiales de trabajo a los alumnos.', 'Creado', NOW(), NULL),
+
+-- Taller 4: Manualidades Básico
+(4, 'Ayuda con la disposición de materiales, orientación básica a participantes nuevos y soporte durante las actividades prácticas.', 'Creado', NOW(), NULL),
+
+-- Taller 6: Ritmos Folclóricos
+(6, 'Apoyo logístico durante las clases, asistencia a participantes con movilidad reducida y colaboración en prácticas grupales.', 'Creado', NOW(), NULL),
+
+-- Taller 8: Teatro Juvenil
+(8, 'Soporte en organización del espacio escénico, entrega de vestuario y asistencia a jóvenes durante los ensayos.', 'Creado', NOW(), NULL);
 
 
 
@@ -329,14 +417,20 @@ INSERT INTO volunteers ( workshop_id, description, status, created_at, deactivat
 
 -- === VOLUNTEERS_USERS ===
 INSERT INTO volunteers_users ( user_id, volunteer_id, joined_date, status, postulation) VALUES
-                                                                                               ( 2, 1, '2024-10-01', 'Aceptado', 'Me interesa colaborar en logística.'),
-                                                                                               ( 3, 1, '2024-10-02', 'Aceptado', 'Tengo experiencia previa en recepción.'),
-                                                                                               ( 4, 2, '2024-10-03', 'Aceptado', 'Quiero participar en actividades recreativas.'),
-                                                                                               ( 5, 2, '2024-10-04', 'Rechazado', 'Estoy disponible para tareas administrativas.'),
-                                                                                               ( 6, 2, '2024-10-05', 'Rechazado', 'Colaboré anteriormente en el taller. Listo para más.'),
-                                                                                               ( 7, 2, '2024-10-03', 'Pendiente', 'Quiero participar en actividades recreativas.'),
-                                                                                               ( 8, 3, '2024-10-04', 'Rechazado', 'Estoy disponible para tareas administrativas.'),
-                                                                                               ( 9, 3, '2024-10-05', 'Rechazado', 'Colaboré anteriormente en el taller. Listo para más.');
+                                                                                               ( 2, 1, '2025-07-01', 'Aceptado', 'Me interesa colaborar en logística.'),
+                                                                                               ( 3, 1, '2025-09-02', 'Aceptado', 'Tengo experiencia previa en recepción.'),
+                                                                                               ( 4, 2, '2025-10-03', 'Aceptado', 'Quiero participar en actividades recreativas.'),
+                                                                                               ( 5, 2, '2025-10-04', 'Rechazado', 'Estoy disponible para tareas administrativas.'),
+                                                                                               ( 6, 2, '2025-10-05', 'Rechazado', 'Colaboré anteriormente en el taller. Listo para más.'),
+                                                                                               ( 7, 2, '2025-10-03', 'Pendiente', 'Quiero participar en actividades recreativas.'),
+                                                                                               ( 8, 3, '2025-10-04', 'Rechazado', 'Estoy disponible para tareas administrativas.'),
+                                                                                               ( 10, 3, '2025-10-05', 'Rechazado', 'Colaboré anteriormente en el taller. Listo para más.'),
+                                                                                               (11, 3, '2025-10-03', 'Pendiente', 'Me gustaría colaborar en este taller porque tengo experiencia con niños y disfruto ayudando en actividades educativas y creativas. Creo que puedo aportar organización y buena energía al grupo.'),
+                                                                                               (18, 4, '2025-06-03', 'Pendiente', 'Estoy interesado en participar como voluntario para acompañar y brindar apoyo durante las clases. Me entusiasma formar parte de actividades culturales y contribuir con buena disposición.'),
+                                                                                               (1, 3, '2025-05-03', 'Aceptado', 'Me gustaría ofrecer mi ayuda en el taller de carpintería. Tengo tiempo disponible y me interesa aprender mientras colaboro en la organización del espacio y el manejo de materiales.'),
+                                                                                               (1, 4, '2025-02-03', 'Aceptado', 'Quiero sumarme como voluntario para colaborar con tareas sencillas en el taller. Me interesa estar en contacto con personas y apoyar desde la logística y el orden general.'),
+                                                                                               (1, 6, '2025-03-03', 'Aceptado', 'Tengo interés en participar en actividades prácticas. Me gustaría ayudar en la preparación del aula y colaborar con quienes asisten, desde un rol tranquilo pero comprometido.'),
+                                                                                               ( 8, 3, '2025-10-04', 'Rechazado', 'Estoy disponible para tareas administrativas.');
 
 
 
@@ -348,8 +442,7 @@ INSERT INTO volunteers_users ( user_id, volunteer_id, joined_date, status, postu
 
 
 
-
---AVISOS
+--AVISOS TODO: Agregar 10 más
 INSERT INTO workshop_notices ( workshop_id, title, message, rol, active, image, created_at, deactivated_at, picture_id) VALUES
                                                                                                                                ( 1, 'Inicio del taller', 'El taller comenzará el lunes a las 10:00 hs.', 'Suscriptor', true, NULL, '2025-03-17 14:30:04', NULL, NULL),
                                                                                                                                ( 2, 'Reunión informativa', 'Habrá una charla de bienvenida este viernes.', 'Suscriptor', true, NULL, '2025-03-21 16:30:04', NULL, NULL),

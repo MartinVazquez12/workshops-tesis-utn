@@ -152,7 +152,6 @@ public class WorkshopServiceImpl implements WorkshopService {
                 List<String> pictureUUIDs = pictureService.getUUIDsByWorkshopId(workshop.getId().intValue());
                 if (!pictureUUIDs.isEmpty()) {
                     getWorkshopDto.setLogo(pictureUUIDs.get(0));
-                    System.out.println(getWorkshopDto.getLogo());
                 } else {
                     // Opcional: setear un valor por defecto o dejarlo null
                     getWorkshopDto.setLogo(null);
